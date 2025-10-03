@@ -1,0 +1,1182 @@
+import type { CreateStripeCustomerInput, CreateStripeInvoiceInput, CreateStripePaymentMethodInput, CreateStripeSubscriptionInput, UpdateStripeCustomerInput, UpdateStripeInvoiceInput, UpdateStripePaymentMethodInput, UpdateStripeSubscriptionInput } from './stripe.service';
+import { StripeService } from './stripe.service';
+export declare class StripeController {
+    private readonly stripeService;
+    constructor(stripeService: StripeService);
+    getCustomers(userId?: string): Promise<{
+        data: ({
+            subscriptions: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                priceId: string;
+                stripeSubscriptionId: string;
+                status: string;
+                currentPeriodStart: Date;
+                currentPeriodEnd: Date;
+                cancelAtPeriodEnd: boolean;
+                canceledAt: Date | null;
+                trialStart: Date | null;
+                trialEnd: Date | null;
+                interval: string;
+                customerId: string;
+                planId: string;
+                planName: string;
+                amount: number;
+            }[];
+            invoices: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                status: string;
+                subscriptionId: string | null;
+                customerId: string;
+                stripeInvoiceId: string;
+                amountDue: number;
+                amountPaid: number;
+                billingReason: string | null;
+                invoicePdf: string | null;
+                hostedInvoiceUrl: string | null;
+                paymentIntent: string | null;
+                paymentStatus: string;
+                dueDate: Date | null;
+                paidAt: Date | null;
+            }[];
+            paymentMethods: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                type: string;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                customerId: string;
+                stripePaymentMethodId: string;
+                cardBrand: string | null;
+                cardLast4: string | null;
+                cardExpMonth: number | null;
+                cardExpYear: number | null;
+                isDefault: boolean;
+            }[];
+        } & {
+            id: string;
+            name: string | null;
+            email: string;
+            phone: string | null;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            stripeCustomerId: string;
+            userId: string;
+            address: import("@prisma/client/runtime/library").JsonValue | null;
+        })[];
+    }>;
+    getCustomer(id: string): Promise<{
+        data: {
+            subscriptions: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                priceId: string;
+                stripeSubscriptionId: string;
+                status: string;
+                currentPeriodStart: Date;
+                currentPeriodEnd: Date;
+                cancelAtPeriodEnd: boolean;
+                canceledAt: Date | null;
+                trialStart: Date | null;
+                trialEnd: Date | null;
+                interval: string;
+                customerId: string;
+                planId: string;
+                planName: string;
+                amount: number;
+            }[];
+            invoices: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                status: string;
+                subscriptionId: string | null;
+                customerId: string;
+                stripeInvoiceId: string;
+                amountDue: number;
+                amountPaid: number;
+                billingReason: string | null;
+                invoicePdf: string | null;
+                hostedInvoiceUrl: string | null;
+                paymentIntent: string | null;
+                paymentStatus: string;
+                dueDate: Date | null;
+                paidAt: Date | null;
+            }[];
+            paymentMethods: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                type: string;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                customerId: string;
+                stripePaymentMethodId: string;
+                cardBrand: string | null;
+                cardLast4: string | null;
+                cardExpMonth: number | null;
+                cardExpYear: number | null;
+                isDefault: boolean;
+            }[];
+        } & {
+            id: string;
+            name: string | null;
+            email: string;
+            phone: string | null;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            stripeCustomerId: string;
+            userId: string;
+            address: import("@prisma/client/runtime/library").JsonValue | null;
+        };
+    }>;
+    getCustomerByStripeId(stripeId: string): Promise<{
+        data: {
+            subscriptions: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                priceId: string;
+                stripeSubscriptionId: string;
+                status: string;
+                currentPeriodStart: Date;
+                currentPeriodEnd: Date;
+                cancelAtPeriodEnd: boolean;
+                canceledAt: Date | null;
+                trialStart: Date | null;
+                trialEnd: Date | null;
+                interval: string;
+                customerId: string;
+                planId: string;
+                planName: string;
+                amount: number;
+            }[];
+            invoices: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                status: string;
+                subscriptionId: string | null;
+                customerId: string;
+                stripeInvoiceId: string;
+                amountDue: number;
+                amountPaid: number;
+                billingReason: string | null;
+                invoicePdf: string | null;
+                hostedInvoiceUrl: string | null;
+                paymentIntent: string | null;
+                paymentStatus: string;
+                dueDate: Date | null;
+                paidAt: Date | null;
+            }[];
+            paymentMethods: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                type: string;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                customerId: string;
+                stripePaymentMethodId: string;
+                cardBrand: string | null;
+                cardLast4: string | null;
+                cardExpMonth: number | null;
+                cardExpYear: number | null;
+                isDefault: boolean;
+            }[];
+        } & {
+            id: string;
+            name: string | null;
+            email: string;
+            phone: string | null;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            stripeCustomerId: string;
+            userId: string;
+            address: import("@prisma/client/runtime/library").JsonValue | null;
+        };
+    }>;
+    createCustomer(data: CreateStripeCustomerInput): Promise<{
+        data: {
+            subscriptions: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                priceId: string;
+                stripeSubscriptionId: string;
+                status: string;
+                currentPeriodStart: Date;
+                currentPeriodEnd: Date;
+                cancelAtPeriodEnd: boolean;
+                canceledAt: Date | null;
+                trialStart: Date | null;
+                trialEnd: Date | null;
+                interval: string;
+                customerId: string;
+                planId: string;
+                planName: string;
+                amount: number;
+            }[];
+            invoices: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                status: string;
+                subscriptionId: string | null;
+                customerId: string;
+                stripeInvoiceId: string;
+                amountDue: number;
+                amountPaid: number;
+                billingReason: string | null;
+                invoicePdf: string | null;
+                hostedInvoiceUrl: string | null;
+                paymentIntent: string | null;
+                paymentStatus: string;
+                dueDate: Date | null;
+                paidAt: Date | null;
+            }[];
+            paymentMethods: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                type: string;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                customerId: string;
+                stripePaymentMethodId: string;
+                cardBrand: string | null;
+                cardLast4: string | null;
+                cardExpMonth: number | null;
+                cardExpYear: number | null;
+                isDefault: boolean;
+            }[];
+        } & {
+            id: string;
+            name: string | null;
+            email: string;
+            phone: string | null;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            stripeCustomerId: string;
+            userId: string;
+            address: import("@prisma/client/runtime/library").JsonValue | null;
+        };
+    }>;
+    updateCustomer(id: string, data: UpdateStripeCustomerInput): Promise<{
+        data: {
+            subscriptions: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                priceId: string;
+                stripeSubscriptionId: string;
+                status: string;
+                currentPeriodStart: Date;
+                currentPeriodEnd: Date;
+                cancelAtPeriodEnd: boolean;
+                canceledAt: Date | null;
+                trialStart: Date | null;
+                trialEnd: Date | null;
+                interval: string;
+                customerId: string;
+                planId: string;
+                planName: string;
+                amount: number;
+            }[];
+            invoices: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                status: string;
+                subscriptionId: string | null;
+                customerId: string;
+                stripeInvoiceId: string;
+                amountDue: number;
+                amountPaid: number;
+                billingReason: string | null;
+                invoicePdf: string | null;
+                hostedInvoiceUrl: string | null;
+                paymentIntent: string | null;
+                paymentStatus: string;
+                dueDate: Date | null;
+                paidAt: Date | null;
+            }[];
+            paymentMethods: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                type: string;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                customerId: string;
+                stripePaymentMethodId: string;
+                cardBrand: string | null;
+                cardLast4: string | null;
+                cardExpMonth: number | null;
+                cardExpYear: number | null;
+                isDefault: boolean;
+            }[];
+        } & {
+            id: string;
+            name: string | null;
+            email: string;
+            phone: string | null;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            stripeCustomerId: string;
+            userId: string;
+            address: import("@prisma/client/runtime/library").JsonValue | null;
+        };
+    }>;
+    updateCustomerByStripeId(stripeId: string, data: UpdateStripeCustomerInput): Promise<{
+        data: {
+            subscriptions: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                priceId: string;
+                stripeSubscriptionId: string;
+                status: string;
+                currentPeriodStart: Date;
+                currentPeriodEnd: Date;
+                cancelAtPeriodEnd: boolean;
+                canceledAt: Date | null;
+                trialStart: Date | null;
+                trialEnd: Date | null;
+                interval: string;
+                customerId: string;
+                planId: string;
+                planName: string;
+                amount: number;
+            }[];
+            invoices: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                status: string;
+                subscriptionId: string | null;
+                customerId: string;
+                stripeInvoiceId: string;
+                amountDue: number;
+                amountPaid: number;
+                billingReason: string | null;
+                invoicePdf: string | null;
+                hostedInvoiceUrl: string | null;
+                paymentIntent: string | null;
+                paymentStatus: string;
+                dueDate: Date | null;
+                paidAt: Date | null;
+            }[];
+            paymentMethods: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                type: string;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                customerId: string;
+                stripePaymentMethodId: string;
+                cardBrand: string | null;
+                cardLast4: string | null;
+                cardExpMonth: number | null;
+                cardExpYear: number | null;
+                isDefault: boolean;
+            }[];
+        } & {
+            id: string;
+            name: string | null;
+            email: string;
+            phone: string | null;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            stripeCustomerId: string;
+            userId: string;
+            address: import("@prisma/client/runtime/library").JsonValue | null;
+        };
+    }>;
+    deleteCustomer(id: string): Promise<{
+        message: string;
+    }>;
+    getSubscriptions(customerId?: string): Promise<{
+        data: ({
+            invoices: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                status: string;
+                subscriptionId: string | null;
+                customerId: string;
+                stripeInvoiceId: string;
+                amountDue: number;
+                amountPaid: number;
+                billingReason: string | null;
+                invoicePdf: string | null;
+                hostedInvoiceUrl: string | null;
+                paymentIntent: string | null;
+                paymentStatus: string;
+                dueDate: Date | null;
+                paidAt: Date | null;
+            }[];
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            currency: string;
+            priceId: string;
+            stripeSubscriptionId: string;
+            status: string;
+            currentPeriodStart: Date;
+            currentPeriodEnd: Date;
+            cancelAtPeriodEnd: boolean;
+            canceledAt: Date | null;
+            trialStart: Date | null;
+            trialEnd: Date | null;
+            interval: string;
+            customerId: string;
+            planId: string;
+            planName: string;
+            amount: number;
+        })[];
+    }>;
+    getSubscription(id: string): Promise<{
+        data: {
+            invoices: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                status: string;
+                subscriptionId: string | null;
+                customerId: string;
+                stripeInvoiceId: string;
+                amountDue: number;
+                amountPaid: number;
+                billingReason: string | null;
+                invoicePdf: string | null;
+                hostedInvoiceUrl: string | null;
+                paymentIntent: string | null;
+                paymentStatus: string;
+                dueDate: Date | null;
+                paidAt: Date | null;
+            }[];
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            currency: string;
+            priceId: string;
+            stripeSubscriptionId: string;
+            status: string;
+            currentPeriodStart: Date;
+            currentPeriodEnd: Date;
+            cancelAtPeriodEnd: boolean;
+            canceledAt: Date | null;
+            trialStart: Date | null;
+            trialEnd: Date | null;
+            interval: string;
+            customerId: string;
+            planId: string;
+            planName: string;
+            amount: number;
+        };
+    }>;
+    getSubscriptionByStripeId(stripeId: string): Promise<{
+        data: {
+            invoices: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                status: string;
+                subscriptionId: string | null;
+                customerId: string;
+                stripeInvoiceId: string;
+                amountDue: number;
+                amountPaid: number;
+                billingReason: string | null;
+                invoicePdf: string | null;
+                hostedInvoiceUrl: string | null;
+                paymentIntent: string | null;
+                paymentStatus: string;
+                dueDate: Date | null;
+                paidAt: Date | null;
+            }[];
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            currency: string;
+            priceId: string;
+            stripeSubscriptionId: string;
+            status: string;
+            currentPeriodStart: Date;
+            currentPeriodEnd: Date;
+            cancelAtPeriodEnd: boolean;
+            canceledAt: Date | null;
+            trialStart: Date | null;
+            trialEnd: Date | null;
+            interval: string;
+            customerId: string;
+            planId: string;
+            planName: string;
+            amount: number;
+        };
+    }>;
+    createSubscription(data: CreateStripeSubscriptionInput): Promise<{
+        data: {
+            invoices: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                status: string;
+                subscriptionId: string | null;
+                customerId: string;
+                stripeInvoiceId: string;
+                amountDue: number;
+                amountPaid: number;
+                billingReason: string | null;
+                invoicePdf: string | null;
+                hostedInvoiceUrl: string | null;
+                paymentIntent: string | null;
+                paymentStatus: string;
+                dueDate: Date | null;
+                paidAt: Date | null;
+            }[];
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            currency: string;
+            priceId: string;
+            stripeSubscriptionId: string;
+            status: string;
+            currentPeriodStart: Date;
+            currentPeriodEnd: Date;
+            cancelAtPeriodEnd: boolean;
+            canceledAt: Date | null;
+            trialStart: Date | null;
+            trialEnd: Date | null;
+            interval: string;
+            customerId: string;
+            planId: string;
+            planName: string;
+            amount: number;
+        };
+    }>;
+    updateSubscription(id: string, data: UpdateStripeSubscriptionInput): Promise<{
+        data: {
+            invoices: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                status: string;
+                subscriptionId: string | null;
+                customerId: string;
+                stripeInvoiceId: string;
+                amountDue: number;
+                amountPaid: number;
+                billingReason: string | null;
+                invoicePdf: string | null;
+                hostedInvoiceUrl: string | null;
+                paymentIntent: string | null;
+                paymentStatus: string;
+                dueDate: Date | null;
+                paidAt: Date | null;
+            }[];
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            currency: string;
+            priceId: string;
+            stripeSubscriptionId: string;
+            status: string;
+            currentPeriodStart: Date;
+            currentPeriodEnd: Date;
+            cancelAtPeriodEnd: boolean;
+            canceledAt: Date | null;
+            trialStart: Date | null;
+            trialEnd: Date | null;
+            interval: string;
+            customerId: string;
+            planId: string;
+            planName: string;
+            amount: number;
+        };
+    }>;
+    deleteSubscription(id: string): Promise<{
+        message: string;
+    }>;
+    cancelSubscription(id: string, data: {
+        cancelAtPeriodEnd?: boolean;
+    }): Promise<{
+        data: {
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            currency: string;
+            priceId: string;
+            stripeSubscriptionId: string;
+            status: string;
+            currentPeriodStart: Date;
+            currentPeriodEnd: Date;
+            cancelAtPeriodEnd: boolean;
+            canceledAt: Date | null;
+            trialStart: Date | null;
+            trialEnd: Date | null;
+            interval: string;
+            customerId: string;
+            planId: string;
+            planName: string;
+            amount: number;
+        };
+        message: string;
+    }>;
+    getInvoices(customerId?: string, subscriptionId?: string): Promise<{
+        data: ({
+            subscription: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                priceId: string;
+                stripeSubscriptionId: string;
+                status: string;
+                currentPeriodStart: Date;
+                currentPeriodEnd: Date;
+                cancelAtPeriodEnd: boolean;
+                canceledAt: Date | null;
+                trialStart: Date | null;
+                trialEnd: Date | null;
+                interval: string;
+                customerId: string;
+                planId: string;
+                planName: string;
+                amount: number;
+            } | null;
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            currency: string;
+            status: string;
+            subscriptionId: string | null;
+            customerId: string;
+            stripeInvoiceId: string;
+            amountDue: number;
+            amountPaid: number;
+            billingReason: string | null;
+            invoicePdf: string | null;
+            hostedInvoiceUrl: string | null;
+            paymentIntent: string | null;
+            paymentStatus: string;
+            dueDate: Date | null;
+            paidAt: Date | null;
+        })[];
+    }>;
+    getInvoice(id: string): Promise<{
+        data: {
+            subscription: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                priceId: string;
+                stripeSubscriptionId: string;
+                status: string;
+                currentPeriodStart: Date;
+                currentPeriodEnd: Date;
+                cancelAtPeriodEnd: boolean;
+                canceledAt: Date | null;
+                trialStart: Date | null;
+                trialEnd: Date | null;
+                interval: string;
+                customerId: string;
+                planId: string;
+                planName: string;
+                amount: number;
+            } | null;
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            currency: string;
+            status: string;
+            subscriptionId: string | null;
+            customerId: string;
+            stripeInvoiceId: string;
+            amountDue: number;
+            amountPaid: number;
+            billingReason: string | null;
+            invoicePdf: string | null;
+            hostedInvoiceUrl: string | null;
+            paymentIntent: string | null;
+            paymentStatus: string;
+            dueDate: Date | null;
+            paidAt: Date | null;
+        };
+    }>;
+    getInvoiceByStripeId(stripeId: string): Promise<{
+        data: {
+            subscription: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                priceId: string;
+                stripeSubscriptionId: string;
+                status: string;
+                currentPeriodStart: Date;
+                currentPeriodEnd: Date;
+                cancelAtPeriodEnd: boolean;
+                canceledAt: Date | null;
+                trialStart: Date | null;
+                trialEnd: Date | null;
+                interval: string;
+                customerId: string;
+                planId: string;
+                planName: string;
+                amount: number;
+            } | null;
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            currency: string;
+            status: string;
+            subscriptionId: string | null;
+            customerId: string;
+            stripeInvoiceId: string;
+            amountDue: number;
+            amountPaid: number;
+            billingReason: string | null;
+            invoicePdf: string | null;
+            hostedInvoiceUrl: string | null;
+            paymentIntent: string | null;
+            paymentStatus: string;
+            dueDate: Date | null;
+            paidAt: Date | null;
+        };
+    }>;
+    createInvoice(data: CreateStripeInvoiceInput): Promise<{
+        data: {
+            subscription: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                priceId: string;
+                stripeSubscriptionId: string;
+                status: string;
+                currentPeriodStart: Date;
+                currentPeriodEnd: Date;
+                cancelAtPeriodEnd: boolean;
+                canceledAt: Date | null;
+                trialStart: Date | null;
+                trialEnd: Date | null;
+                interval: string;
+                customerId: string;
+                planId: string;
+                planName: string;
+                amount: number;
+            } | null;
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            currency: string;
+            status: string;
+            subscriptionId: string | null;
+            customerId: string;
+            stripeInvoiceId: string;
+            amountDue: number;
+            amountPaid: number;
+            billingReason: string | null;
+            invoicePdf: string | null;
+            hostedInvoiceUrl: string | null;
+            paymentIntent: string | null;
+            paymentStatus: string;
+            dueDate: Date | null;
+            paidAt: Date | null;
+        };
+    }>;
+    updateInvoice(id: string, data: UpdateStripeInvoiceInput): Promise<{
+        data: {
+            subscription: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                currency: string;
+                priceId: string;
+                stripeSubscriptionId: string;
+                status: string;
+                currentPeriodStart: Date;
+                currentPeriodEnd: Date;
+                cancelAtPeriodEnd: boolean;
+                canceledAt: Date | null;
+                trialStart: Date | null;
+                trialEnd: Date | null;
+                interval: string;
+                customerId: string;
+                planId: string;
+                planName: string;
+                amount: number;
+            } | null;
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            currency: string;
+            status: string;
+            subscriptionId: string | null;
+            customerId: string;
+            stripeInvoiceId: string;
+            amountDue: number;
+            amountPaid: number;
+            billingReason: string | null;
+            invoicePdf: string | null;
+            hostedInvoiceUrl: string | null;
+            paymentIntent: string | null;
+            paymentStatus: string;
+            dueDate: Date | null;
+            paidAt: Date | null;
+        };
+    }>;
+    deleteInvoice(id: string): Promise<{
+        message: string;
+    }>;
+    getPaymentMethods(customerId?: string): Promise<{
+        data: ({
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            type: string;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            customerId: string;
+            stripePaymentMethodId: string;
+            cardBrand: string | null;
+            cardLast4: string | null;
+            cardExpMonth: number | null;
+            cardExpYear: number | null;
+            isDefault: boolean;
+        })[];
+    }>;
+    getPaymentMethod(id: string): Promise<{
+        data: {
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            type: string;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            customerId: string;
+            stripePaymentMethodId: string;
+            cardBrand: string | null;
+            cardLast4: string | null;
+            cardExpMonth: number | null;
+            cardExpYear: number | null;
+            isDefault: boolean;
+        };
+    }>;
+    getPaymentMethodByStripeId(stripeId: string): Promise<{
+        data: {
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            type: string;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            customerId: string;
+            stripePaymentMethodId: string;
+            cardBrand: string | null;
+            cardLast4: string | null;
+            cardExpMonth: number | null;
+            cardExpYear: number | null;
+            isDefault: boolean;
+        };
+    }>;
+    createPaymentMethod(data: CreateStripePaymentMethodInput): Promise<{
+        data: {
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            type: string;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            customerId: string;
+            stripePaymentMethodId: string;
+            cardBrand: string | null;
+            cardLast4: string | null;
+            cardExpMonth: number | null;
+            cardExpYear: number | null;
+            isDefault: boolean;
+        };
+    }>;
+    updatePaymentMethod(id: string, data: UpdateStripePaymentMethodInput): Promise<{
+        data: {
+            customer: {
+                id: string;
+                name: string | null;
+                email: string;
+                phone: string | null;
+                createdAt: Date;
+                updatedAt: Date;
+                metadata: import("@prisma/client/runtime/library").JsonValue | null;
+                stripeCustomerId: string;
+                userId: string;
+                address: import("@prisma/client/runtime/library").JsonValue | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            type: string;
+            metadata: import("@prisma/client/runtime/library").JsonValue | null;
+            customerId: string;
+            stripePaymentMethodId: string;
+            cardBrand: string | null;
+            cardLast4: string | null;
+            cardExpMonth: number | null;
+            cardExpYear: number | null;
+            isDefault: boolean;
+        };
+    }>;
+    deletePaymentMethod(id: string): Promise<{
+        message: string;
+    }>;
+}

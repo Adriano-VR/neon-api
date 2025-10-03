@@ -1,0 +1,26 @@
+🚀 SUPERSQUAD - CONVITE DE WORKSPACE
+
+Olá!
+
+Marco Silva convidou você para participar do workspace "Supersquad - Inovação & Tecnologia" no Supersquad.
+
+DETALHES DO CONVITE:
+• Workspace: Supersquad - Inovação & Tecnologia
+• Sua função: Administrador
+• Convidado por: Marco Silva
+
+MENSAGEM PESSOAL:
+"Estou muito animado para trabalhar com você neste projeto incrível! Sua expertise será fundamental para o sucesso da nossa equipe. Vamos revolucionar o mercado juntos! 🚀"
+
+PARA ACEITAR O CONVITE:
+Acesse o link abaixo para aceitar o convite e começar a colaborar:
+
+http://localhost:3000/workspaces/invite?token=abc123-def456-ghi789
+
+⚠️ IMPORTANTE: Este convite expira em 7 dias.
+
+---
+Supersquad - Plataforma de colaboração e automação inteligente
+© 2025 Supersquad. Todos os direitos reservados.
+
+Se você não esperava este convite, pode ignorá-lo com segurança.

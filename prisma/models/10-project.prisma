@@ -1,0 +1,67 @@
+model Project {
+  id               String          @id @default(uuid())
+  name             String
+  description      String?
+  status           Status          @default(PENDING)
+  createdBy        String          @map("created_by")
+  workspaceId      String          @map("workspace_id")
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+  deletedAt        DateTime?       @map("deleted_at")
+  agents           Agent[]
+  mcpServers       McpServer[]
+  createdByProfile Profile         @relation("ProjectsCreatedBy", fields: [createdBy], references: [id])
+  workspace        Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  members          ProjectMember[]
+  stages           ProjectStage[]
+  prompts          Prompt[]
+  squads           Squad[]
+  tasks            Task[]
+
+  @@map("project")
+}
+
+model ProjectMember {
+  id        String    @id @default(uuid())
+  projectId String    @map("project_id")
+  profileId String    @map("profile_id")
+  role      String    @default("member")
+  status    String    @default("ACTIVE")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+  profile   Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, profileId])
+  @@map("project_member")
+}
+
+model ProjectStage {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  order       Int       @default(0)
+  projectId   String    @map("project_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  threads     Thread[]
+
+  @@map("project_stage")
+}
+
+model Post {
+  id          String    @id @default(uuid())
+  title       String
+  content     String
+  status      Status    @default(PENDING)
+  workspaceId String    @map("workspace_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("post")
+}

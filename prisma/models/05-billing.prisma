@@ -1,0 +1,458 @@
+model Product {
+  id                  String         @id @default(uuid())
+  name                String
+  slug                String         @unique
+  description         String?
+  active              Boolean        @default(true)
+  stripeProductId     String?        @unique @map("stripe_product_id")
+  images              Json           @default("[]")
+  marketingFeatures   Json           @default("[]")
+  packageDimensions   Json?          @default("{}")
+  shippable           Boolean?
+  statementDescriptor String?        @map("statement_descriptor")
+  unitLabel           String?        @map("unit_label")
+  url                 String?
+  taxCode             String?        @map("tax_code")
+  limits              Json           @default("{}")
+  metadata            Json           @default("{}")
+  createdAt           DateTime       @default(now()) @map("created_at")
+  updatedAt           DateTime       @updatedAt @map("updated_at")
+  deletedAt           DateTime?      @map("deleted_at")
+  addons              BillingAddon[]
+  planLimits          PlanLimits?
+  prices              Price[]
+
+  @@map("product")
+}
+
+model Price {
+  id                String                @id @default(uuid())
+  productId         String                @map("product_id")
+  active            Boolean               @default(true)
+  stripePriceId     String?               @unique @map("stripe_price_id")
+  currency          String                @default("USD")
+  unitAmount        Int                   @map("unit_amount")
+  unitAmountDecimal String                @map("unit_amount_decimal")
+  billingScheme     BillingScheme         @default(PER_UNIT) @map("billing_scheme")
+  customUnitAmount  Json?                 @map("custom_unit_amount")
+  lookupKey         String?               @unique @map("lookup_key")
+  nickname          String?
+  recurring         Json?
+  tiersMode         TiersMode?            @map("tiers_mode")
+  transformQuantity Json?                 @map("transform_quantity")
+  type              PriceType             @default(ONE_TIME)
+  taxBehavior       TaxBehavior           @default(UNSPECIFIED) @map("tax_behavior")
+  transferLookupKey Boolean               @default(false) @map("transfer_lookup_key")
+  metadata          Json                  @default("{}")
+  createdAt         DateTime              @default(now()) @map("created_at")
+  updatedAt         DateTime              @updatedAt @map("updated_at")
+  subscriptions     BillingSubscription[]
+  product           Product               @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("price")
+}
+
+model BillingSubscription {
+  id                   String                     @id @default(uuid())
+  workspaceId          String                     @unique @map("workspace_id")
+  priceId              String                     @map("price_id")
+  stripeSubscriptionId String?                    @unique @map("stripe_subscription_id")
+  stripeCustomerId     String?                    @map("stripe_customer_id")
+  status               SubscriptionStatus         @default(ACTIVE)
+  currentPeriodStart   DateTime                   @map("current_period_start")
+  currentPeriodEnd     DateTime                   @map("current_period_end")
+  cancelAtPeriodEnd    Boolean                    @default(false) @map("cancel_at_period_end")
+  canceledAt           DateTime?                  @map("canceled_at")
+  trialStart           DateTime?                  @map("trial_start")
+  trialEnd             DateTime?                  @map("trial_end")
+  metadata             Json                       @default("{}")
+  createdAt            DateTime                   @default(now()) @map("created_at")
+  updatedAt            DateTime                   @updatedAt @map("updated_at")
+  billingAccount       BillingAccount?            @relation("BillingSubscriptionToAccount")
+  invoices             BillingInvoice[]
+  price                Price                      @relation(fields: [priceId], references: [id])
+  workspace            Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  addons               BillingSubscriptionAddon[]
+
+  @@map("billing_subscription")
+}
+
+model BillingInvoice {
+  id               String               @id @default(uuid())
+  subscriptionId   String               @map("subscription_id")
+  stripeInvoiceId  String?              @unique @map("stripe_invoice_id")
+  amountDue        Int                  @map("amount_due")
+  amountPaid       Int                  @map("amount_paid")
+  currency         String               @default("USD")
+  status           InvoiceStatus        @default(DRAFT)
+  billingReason    String?              @map("billing_reason")
+  invoicePdf       String?              @map("invoice_pdf")
+  hostedInvoiceUrl String?              @map("hosted_invoice_url")
+  paymentIntent    String?              @map("payment_intent")
+  paymentStatus    PaymentStatus        @default(PENDING)
+  dueDate          DateTime?            @map("due_date")
+  paidAt           DateTime?            @map("paid_at")
+  metadata         Json                 @default("{}")
+  createdAt        DateTime             @default(now()) @map("created_at")
+  updatedAt        DateTime             @updatedAt @map("updated_at")
+  subscription     BillingSubscription  @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  transactions     BillingTransaction[]
+
+  @@map("billing_invoice")
+}
+
+model ServiceStatus {
+  id                 String             @id @default(uuid())
+  workspaceId        String             @unique @map("workspace_id")
+  subscriptionStatus SubscriptionStatus @default(ACTIVE)
+  billingStatus      BillingStatus      @default(ACTIVE)
+  isSuspended        Boolean            @default(false) @map("is_suspended")
+  suspendedAt        DateTime?          @map("suspended_at")
+  suspendedReason    String?            @map("suspended_reason")
+  lastPaymentDate    DateTime?          @map("last_payment_date")
+  nextPaymentDate    DateTime?          @map("next_payment_date")
+  metadata           Json               @default("{}")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+  alerts             BillingAlert[]     @relation("ServiceStatusToAlert")
+  workspace          Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("service_status")
+}
+
+model BillingAddon {
+  id                 String                     @id @default(uuid())
+  productId          String                     @map("product_id")
+  name               String
+  description        String?
+  price              Float
+  currency           String                     @default("USD")
+  interval           String?
+  isActive           Boolean                    @default(true) @map("is_active")
+  metadata           Json                       @default("{}")
+  createdAt          DateTime                   @default(now()) @map("created_at")
+  updatedAt          DateTime                   @updatedAt @map("updated_at")
+  product            Product                    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  subscriptionAddons BillingSubscriptionAddon[]
+
+  @@map("billing_addon")
+}
+
+model BillingSubscriptionAddon {
+  id             String              @id @default(uuid())
+  subscriptionId String              @map("subscription_id")
+  addonId        String              @map("addon_id")
+  quantity       Int                 @default(1)
+  price          Float               @default(0)
+  stripePriceId  String?             @map("stripe_price_id")
+  createdAt      DateTime            @default(now()) @map("created_at")
+  updatedAt      DateTime            @updatedAt @map("updated_at")
+  addon          BillingAddon        @relation(fields: [addonId], references: [id])
+  subscription   BillingSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@unique([subscriptionId, addonId])
+  @@map("billing_subscription_addon")
+}
+
+model BillingAccount {
+  id             String               @id @default(uuid())
+  workspaceId    String               @unique @map("workspace_id")
+  subscriptionId String?              @unique @map("subscription_id")
+  defaultPayment String?              @map("default_payment")
+  status         AccountStatus        @default(ACTIVE)
+  metadata       Json                 @default("{}")
+  createdAt      DateTime             @default(now()) @map("created_at")
+  updatedAt      DateTime             @updatedAt @map("updated_at")
+  subscription   BillingSubscription? @relation("BillingSubscriptionToAccount", fields: [subscriptionId], references: [id])
+  workspace      Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("billing_account")
+}
+
+model BillingTransaction {
+  id        String          @id @default(uuid())
+  invoiceId String          @map("invoice_id")
+  type      TransactionType
+  amount    Float
+  currency  String          @default("USD")
+  status    PaymentStatus   @default(PENDING)
+  metadata  Json            @default("{}")
+  createdAt DateTime        @default(now()) @map("created_at")
+  updatedAt DateTime        @updatedAt @map("updated_at")
+  invoice   BillingInvoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@map("billing_transaction")
+}
+
+model BillingAlert {
+  id              String         @id @default(uuid())
+  workspaceId     String         @map("workspace_id")
+  serviceStatusId String?        @map("service_status_id")
+  title           String?
+  type            AlertType
+  severity        AlertSeverity  @default(INFO)
+  message         String
+  isResolved      Boolean        @default(false) @map("is_resolved")
+  metadata        Json           @default("{}")
+  createdAt       DateTime       @default(now()) @map("created_at")
+  serviceStatus   ServiceStatus? @relation("ServiceStatusToAlert", fields: [serviceStatusId], references: [id], onDelete: Cascade)
+  workspace       Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("billing_alert")
+}
+
+model StripeCustomer {
+  id               String                @id @default(uuid())
+  stripeCustomerId String                @unique @map("stripe_customer_id")
+  userId           String                @map("user_id")
+  email            String
+  name             String?
+  phone            String?
+  address          Json?                 @default("{}")
+  metadata         Json?                 @default("{}")
+  createdAt        DateTime              @default(now()) @map("created_at")
+  updatedAt        DateTime              @updatedAt @map("updated_at")
+  invoices         StripeInvoice[]
+  paymentMethods   StripePaymentMethod[]
+  subscriptions    StripeSubscription[]
+
+  @@map("stripe_customer")
+}
+
+model StripeSubscription {
+  id                   String          @id @default(uuid())
+  stripeSubscriptionId String          @unique @map("stripe_subscription_id")
+  customerId           String          @map("customer_id")
+  status               String
+  planId               String          @map("plan_id")
+  planName             String          @map("plan_name")
+  priceId              String          @map("price_id")
+  amount               Int
+  currency             String          @default("usd")
+  interval             String
+  currentPeriodStart   DateTime        @map("current_period_start")
+  currentPeriodEnd     DateTime        @map("current_period_end")
+  cancelAtPeriodEnd    Boolean         @default(false) @map("cancel_at_period_end")
+  canceledAt           DateTime?       @map("canceled_at")
+  trialStart           DateTime?       @map("trial_start")
+  trialEnd             DateTime?       @map("trial_end")
+  metadata             Json?           @default("{}")
+  createdAt            DateTime        @default(now()) @map("created_at")
+  updatedAt            DateTime        @updatedAt @map("updated_at")
+  invoices             StripeInvoice[]
+  customer             StripeCustomer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@map("stripe_subscription")
+}
+
+model StripeInvoice {
+  id               String              @id @default(uuid())
+  stripeInvoiceId  String              @unique @map("stripe_invoice_id")
+  customerId       String              @map("customer_id")
+  subscriptionId   String?             @map("subscription_id")
+  amountDue        Int                 @map("amount_due")
+  amountPaid       Int                 @map("amount_paid")
+  currency         String              @default("usd")
+  status           String
+  billingReason    String?             @map("billing_reason")
+  invoicePdf       String?             @map("invoice_pdf")
+  hostedInvoiceUrl String?             @map("hosted_invoice_url")
+  paymentIntent    String?             @map("payment_intent")
+  paymentStatus    String              @map("payment_status")
+  dueDate          DateTime?           @map("due_date")
+  paidAt           DateTime?           @map("paid_at")
+  metadata         Json?               @default("{}")
+  createdAt        DateTime            @default(now()) @map("created_at")
+  updatedAt        DateTime            @updatedAt @map("updated_at")
+  customer         StripeCustomer      @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  subscription     StripeSubscription? @relation(fields: [subscriptionId], references: [id])
+
+  @@map("stripe_invoices")
+}
+
+model StripePaymentMethod {
+  id                    String         @id @default(uuid())
+  stripePaymentMethodId String         @unique @map("stripe_payment_method_id")
+  customerId            String         @map("customer_id")
+  type                  String
+  cardBrand             String?        @map("card_brand")
+  cardLast4             String?        @map("card_last4")
+  cardExpMonth          Int?           @map("card_exp_month")
+  cardExpYear           Int?           @map("card_exp_year")
+  isDefault             Boolean        @default(false) @map("is_default")
+  metadata              Json?          @default("{}")
+  createdAt             DateTime       @default(now()) @map("created_at")
+  updatedAt             DateTime       @updatedAt @map("updated_at")
+  customer              StripeCustomer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@map("stripe_payment_method")
+}
+
+model AgentPricing {
+  id           String      @id @default(uuid())
+  agentId      String      @unique @map("agent_id")
+  pricingType  PricingType @default(FREE)
+  price        Float?
+  currency     String      @default("USD")
+  interval     String?
+  trialDays    Int?        @default(0) @map("trial_days")
+  usageLimit   Int?        @map("usage_limit")
+  overagePrice Float?      @map("overage_price")
+  features     Json        @default("[]")
+  createdAt    DateTime    @default(now()) @map("created_at")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+  agent        Agent       @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  @@map("agent_pricing")
+}
+
+model SquadPricing {
+  id           String      @id @default(uuid())
+  squadId      String      @unique @map("squad_id")
+  pricingType  PricingType @default(FREE)
+  price        Float?
+  currency     String      @default("USD")
+  interval     String?
+  trialDays    Int?        @default(0) @map("trial_days")
+  usageLimit   Int?        @map("usage_limit")
+  overagePrice Float?      @map("overage_price")
+  features     Json        @default("[]")
+  createdAt    DateTime    @default(now()) @map("created_at")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+  squad        Squad       @relation(fields: [squadId], references: [id], onDelete: Cascade)
+
+  @@map("squad_pricing")
+}
+
+model AgentReview {
+  id         String   @id @default(uuid())
+  agentId    String   @map("agent_id")
+  reviewerId String   @map("reviewer_id")
+  rating     Int
+  title      String?
+  comment    String?
+  isVerified Boolean  @default(false) @map("is_verified")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+  agent      Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  reviewer   Profile  @relation("AgentReviews", fields: [reviewerId], references: [id], onDelete: Cascade)
+
+  @@unique([agentId, reviewerId])
+  @@map("agent_review")
+}
+
+model AgentPurchase {
+  id             String      @id @default(uuid())
+  agentId        String      @map("agent_id")
+  buyerId        String      @map("buyer_id")
+  pricingType    PricingType
+  amount         Float
+  currency       String      @default("USD")
+  subscriptionId String?     @map("subscription_id")
+  startDate      DateTime?   @map("start_date")
+  endDate        DateTime?   @map("end_date")
+  isActive       Boolean     @default(true) @map("is_active")
+  usageCount     Int         @default(0) @map("usage_count")
+  usageLimit     Int?        @map("usage_limit")
+  paymentMethod  String?     @map("payment_method")
+  transactionId  String?     @map("transaction_id")
+  createdAt      DateTime    @default(now()) @map("created_at")
+  updatedAt      DateTime    @updatedAt @map("updated_at")
+  agent          Agent       @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  buyer          Profile     @relation("AgentPurchases", fields: [buyerId], references: [id], onDelete: Cascade)
+
+  @@map("agent_purchase")
+}
+
+model Organization {
+  id                     String     @id @default(uuid())
+  name                   String
+  logo                   String?    @map("logo")
+  fantasyName            String?    @map("fantasy_name")
+  cnpj                   String?    @unique @map("cnpj")
+  corporateEmail         String?    @map("corporate_email")
+  userId                 String?    @unique @map("user_id")
+  numberOfEmployees      String?    @map("number_of_employees")
+  whatsapp               String?
+  inviteCode             String     @unique @map("invite_code")
+  type                   String?    @map("type")
+  openingDate            DateTime?  @map("opening_date")
+  situation              String?    @map("situation")
+  situationDate          DateTime?  @map("situation_date")
+  situationSpecial       String?    @map("situation_special")
+  situationSpecialDate   DateTime?  @map("situation_special_date")
+  legalNature            String?    @map("legal_nature")
+  companySize            String?    @map("company_size")
+  mainActivity           Json?      @map("main_activity")
+  secondaryActivities    Json?      @map("secondary_activities")
+  qsa                    Json?      @map("qsa")
+  capitalStock           String?    @map("capital_stock")
+  efr                    String?    @map("efr")
+  status                 String?    @map("status")
+  motiveSituation        String?    @map("motive_situation")
+  lastUpdate             DateTime?  @map("last_update")
+  billing                Json?      @map("billing")
+  simples                Json?      @map("simples")
+  simei                  Json?      @map("simei")
+  extra                  Json?      @map("extra")
+  addressId              String?    @map("address_id")
+  createdById            String?    @map("created_by_id")
+  slug                   String     @unique
+  numberOfCollaborators  String?    @map("number_of_collaborators")
+  hasCompletedOnboarding Boolean    @default(false) @map("has_completed_onboarding")
+  isActive               Boolean    @default(true) @map("is_active")
+  registrationCode       String?    @unique @map("registration_code")
+  settings               Json?
+  createdAt              DateTime   @default(now()) @map("created_at")
+  updatedAt              DateTime   @updatedAt @map("updated_at")
+  deletedAt              DateTime?  @map("deleted_at")
+  activities             Activity[]
+  address                Address?   @relation(fields: [addressId], references: [id])
+  createdBy              Profile?   @relation("OrganizationsCreatedBy", fields: [createdById], references: [id])
+
+  @@map("organization")
+}
+
+model Address {
+  id           String         @id @default(uuid())
+  street       String?        @map("street")
+  number       String?        @map("number")
+  complement   String?        @map("complement")
+  district     String?        @map("district")
+  city         String?        @map("city")
+  state        String?        @map("state")
+  zipCode      String?        @map("zip_code")
+  organization Organization[]
+
+  @@map("address")
+}
+
+model Activity {
+  id             String       @id @default(uuid())
+  type           String
+  description    String?
+  data           Json?
+  organizationId String       @map("organization_id")
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("activity")
+}
+
+model Notification {
+  id          String    @id @default(uuid())
+  type        String
+  title       String
+  message     String
+  isRead      Boolean   @default(false) @map("is_read")
+  profileId   String    @map("profile_id")
+  data        Json?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  workspaceId String    @map("workspace_id")
+  profile     Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("notification")
+}

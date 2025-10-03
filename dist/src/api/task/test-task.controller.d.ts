@@ -1,0 +1,115 @@
+import { TaskService } from './task.service';
+import { QueryParserService } from '../../query-parser/query-parser.service';
+export declare class TestTaskController {
+    private readonly taskService;
+    private readonly queryParserService;
+    constructor(taskService: TaskService, queryParserService: QueryParserService);
+    testSearch(query: any): Promise<({
+        [x: string]: ({
+            error: string | null;
+            result: import("@prisma/client/runtime/library").JsonValue | null;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            status: import("@prisma/client").$Enums.ExecutionStatus;
+            timeout: number;
+            taskId: string;
+            startedAt: Date;
+            endedAt: Date | null;
+            retryCount: number;
+            maxRetries: number;
+            workerId: string | null;
+            taskQueueId: string | null;
+            scheduledAt: Date | null;
+        } | {
+            error: string | null;
+            result: import("@prisma/client/runtime/library").JsonValue | null;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            status: import("@prisma/client").$Enums.ExecutionStatus;
+            timeout: number;
+            taskId: string;
+            startedAt: Date;
+            endedAt: Date | null;
+            retryCount: number;
+            maxRetries: number;
+            workerId: string | null;
+            taskQueueId: string | null;
+            scheduledAt: Date | null;
+        })[] | ({
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            timeout: number;
+            taskId: string;
+            maxRetries: number;
+            scheduledAt: Date;
+            priority: number;
+            cronExpression: string | null;
+            isRecurring: boolean;
+        } | {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            timeout: number;
+            taskId: string;
+            maxRetries: number;
+            scheduledAt: Date;
+            priority: number;
+            cronExpression: string | null;
+            isRecurring: boolean;
+        })[] | {
+            error: string | null;
+            result: import("@prisma/client/runtime/library").JsonValue | null;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            status: import("@prisma/client").$Enums.ExecutionStatus;
+            timeout: number;
+            taskId: string;
+            startedAt: Date;
+            endedAt: Date | null;
+            retryCount: number;
+            maxRetries: number;
+            workerId: string | null;
+            taskQueueId: string | null;
+            scheduledAt: Date | null;
+        }[] | {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            timeout: number;
+            taskId: string;
+            maxRetries: number;
+            scheduledAt: Date;
+            priority: number;
+            cronExpression: string | null;
+            isRecurring: boolean;
+        }[];
+        [x: number]: never;
+        [x: symbol]: never;
+    } & {
+        id: string;
+        name: string;
+        workspaceId: string;
+        createdAt: Date;
+        updatedAt: Date;
+        deletedAt: Date | null;
+        isActive: boolean;
+        metadata: import("@prisma/client/runtime/library").JsonValue | null;
+        description: string | null;
+        status: import("@prisma/client").$Enums.TaskStatus;
+        timeout: number;
+        instructions: string;
+        projectId: string | null;
+        squadId: string | null;
+        agentId: string | null;
+        maxRetries: number;
+        frequency: import("@prisma/client/runtime/library").JsonValue | null;
+        nextExecutionAt: Date | null;
+        lastExecutionAt: Date | null;
+        retryDelay: number;
+        threadType: import("@prisma/client").$Enums.TaskThreadType;
+    })[]>;
+}

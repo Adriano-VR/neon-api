@@ -1,0 +1,367 @@
+enum AppType {
+  MODEL_PROVIDER
+  AGENT
+  MESSENGER
+  SOCIAL
+  MEDIA_TOOL
+  BANK
+  CEX
+  DEX
+  FINTECH
+  HARDWALLET
+  COLDWALLET
+  AUTOMATION
+  ERP
+  CRM
+  OTHER
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+  VIEWER
+  SUPPORT
+  SELF_MAKER
+}
+
+enum WorkspaceRole {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum Sector {
+  INDUSTRY
+  SERVICE
+  COMMERCE
+  OTHER
+}
+
+enum Status {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  ACTIVE
+  INACTIVE
+  BLOCKED
+  SUSPENDED
+  DRAFT
+  FAILED
+  RUNNING
+}
+
+enum SessionStatus {
+  CONNECTING
+  CONNECTED
+  DISCONNECTED
+  QR_READY
+  PAIRING
+  STARTING
+  STARTED
+  STOPPING
+  STOPPED
+  ERROR
+  SCAN_QR_CODE
+  WORKING
+  FAILED
+}
+
+enum ProjectType {
+  PROJECT
+  ACTION_PLAN
+}
+
+enum ProgressStatus {
+  IN_PROGRESS
+  COMPLETED
+  NOT_STARTED
+  ABANDONED
+}
+
+enum PermissionStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  REMOVED
+}
+
+enum InviteStatus {
+  PENDING
+  ACCEPTED
+  EXPIRED
+  CANCELLED
+}
+
+enum CommunityMemberStatus {
+  ACTIVE
+  INACTIVE
+  BLOCKED
+  PENDING
+}
+
+enum ContentType {
+  ARTICLE
+  VIDEO
+  PODCAST
+  BOOK
+  COURSE
+  WEBINAR
+  WORKSHOP
+  TOOL
+  TEMPLATE
+  CHECKLIST
+  OTHER
+}
+
+enum ContentCategory {
+  PRODUCTIVITY
+  HEALTH
+  FINANCE
+  RELATIONSHIPS
+  CAREER
+  PERSONAL_DEVELOPMENT
+  CREATIVITY
+  SPIRITUALITY
+  TECHNOLOGY
+  LIFESTYLE
+  OTHER
+}
+
+enum CredentialType {
+  DEFAULT
+  MCP
+  APP
+}
+
+enum CredentialStatus {
+  PENDING
+  ACTIVE
+  INACTIVE
+  ERROR
+  CONNECTING
+}
+
+enum DialogEntity {
+  USER
+  CONTACT
+  AGENT
+}
+
+enum DialogApp {
+  WEB_CHAT
+  WHATSAPP_WEB
+  WHATSAPP_API
+  INSTAGRAM
+  TELEGRAM
+  AGENT
+}
+
+enum DialogContentType {
+  TEXT
+  IMAGE
+  VIDEO
+  AUDIO
+  FILE
+}
+
+enum WebhookStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  RETRYING
+}
+
+enum PricingType {
+  FREE
+  ONE_TIME
+  SUBSCRIPTION
+  USAGE_BASED
+}
+
+enum MarketplaceStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+  SUSPENDED
+}
+
+enum ChannelType {
+  WHATSAPP
+  EMAIL
+  INSTAGRAM
+  TELEGRAM
+  SMS
+  LINKEDIN
+  FACEBOOK
+  TWITTER
+}
+
+enum ThreadEntity {
+  USER
+  CONTACT
+  AGENT
+}
+
+enum BillingInterval {
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELED
+  PAST_DUE
+  UNPAID
+  TRIALING
+  INCOMPLETE
+  INCOMPLETE_EXPIRED
+  PAUSED
+}
+
+enum InvoiceStatus {
+  DRAFT
+  OPEN
+  PAID
+  VOID
+  UNCOLLECTIBLE
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  CANCELED
+  REQUIRES_PAYMENT_METHOD
+  REQUIRES_CONFIRMATION
+  REQUIRES_ACTION
+  PROCESSING
+}
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+  CLOSED
+  PENDING
+}
+
+enum TransactionType {
+  CHARGE
+  REFUND
+  CREDIT
+  DEBIT
+  ADJUSTMENT
+}
+
+enum ProductType {
+  AGENT
+  SQUAD
+  TEMPLATE
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  REFUNDED
+}
+
+enum MarketplaceTransactionType {
+  SALE
+  COMMISSION
+  REFUND
+  PAYOUT
+}
+
+enum PayoutStatus {
+  PENDING
+  PROCESSING
+  PAID
+  FAILED
+  CANCELED
+}
+
+enum BillingStatus {
+  ACTIVE
+  SUSPENDED
+  OVERDUE
+  CANCELLED
+}
+
+enum AlertType {
+  PAYMENT_FAILED
+  PAYMENT_DUE
+  SUBSCRIPTION_EXPIRING
+  TRIAL_ENDING
+  SUSPENSION_WARNING
+  SERVICE_SUSPENDED
+}
+
+enum AlertSeverity {
+  INFO
+  WARNING
+  ERROR
+  CRITICAL
+}
+
+enum BillingScheme {
+  PER_UNIT
+  TIERED
+}
+
+enum TiersMode {
+  GRADUATED
+  VOLUME
+}
+
+enum PriceType {
+  ONE_TIME
+  RECURRING
+}
+
+enum TaxBehavior {
+  EXCLUSIVE
+  INCLUSIVE
+  UNSPECIFIED
+}
+
+enum ToolsType {
+  SEARCH
+  SOCIAL
+  WEBSCRAPER
+  DATA
+  LOCAL
+  MODELS
+  OTHER
+}
+
+enum TaskStatus {
+  DRAFT
+  ACTIVE
+  SUSPENDED
+  FAILED
+  PAUSED
+  COMPLETED
+  CANCELLED
+  IN_PROGRESS
+  PENDING
+}
+
+enum ExecutionStatus {
+  ENQUEUED
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+  TIMEOUT
+}
+
+enum Visibility {
+  PRIVATE
+  PUBLIC
+}

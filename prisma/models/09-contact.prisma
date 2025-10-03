@@ -1,0 +1,75 @@
+model Contact {
+  id          String    @id @default(uuid())
+  name        String
+  email       String?
+  phone       String?
+  workspaceId String    @map("workspace_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  photoUrl    String?   @map("photo_url")
+  channels    Channel[]
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  tags        Tag[]     @relation("ContactToTag")
+
+  @@map("contact")
+}
+
+model Channel {
+  id           String      @id @default(uuid())
+  type         ChannelType
+  source       String
+  isActive     Boolean     @default(true) @map("is_active")
+  isVerified   Boolean     @default(false) @map("is_verified")
+  isPrimary    Boolean     @default(false) @map("is_primary")
+  metadata     Json        @default("{}")
+  lastUsed     DateTime?   @map("last_used")
+  contactId    String?     @map("contact_id")
+  rawContactId String?     @map("raw_contact_id")
+  createdAt    DateTime    @default(now()) @map("created_at")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+  deletedAt    DateTime?   @map("deleted_at")
+  contact      Contact?    @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  rawContact   RawContact? @relation(fields: [rawContactId], references: [id], onDelete: Cascade)
+
+  @@unique([contactId, type, source])
+  @@unique([rawContactId, type, source])
+  @@index([contactId])
+  @@index([rawContactId])
+  @@map("channel")
+}
+
+model RawContact {
+  id           String    @id @default(uuid())
+  name         String
+  email        String?
+  phone        String?
+  company      String?
+  placeId      String?   @unique @map("place_id")
+  workspaceId  String    @map("workspace_id")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  website      String?
+  location     String?
+  niche        String?
+  industry     String?
+  source       String?
+  status       String    @default("cold")
+  channels     Channel[]
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  tags         Tag[]     @relation("RawContactToTag")
+  size         String?
+  budget       String?
+
+  position     String?
+    updatedAt    DateTime  @updatedAt @map("updated_at")
+  deletedAt    DateTime? @map("deleted_at")
+
+  notes        String?
+  score        Int       @default(0)
+  lastContact  DateTime? @map("last_contact")
+  nextFollowUp DateTime? @map("next_follow_up")
+  linkedinUrl  String?   @map("linkedin_url")
+  timeline     String?
+
+  @@map("raw_contacts")
+}

@@ -1,0 +1,110 @@
+model TokenUsage {
+  id            String    @id @default(uuid())
+  workspaceId   String    @map("workspace_id")
+  userId        String    @map("user_id")
+  agentId       String    @map("agent_id")
+  threadId      String?   @map("thread_id")
+  dialogId      String?   @map("dialog_id")
+  inputTokens   Int       @default(0) @map("input_tokens")
+  outputTokens  Int       @default(0) @map("output_tokens")
+  totalTokens   Int       @default(0) @map("total_tokens")
+  estimatedCost Float     @default(0) @map("estimated_cost")
+  model         String?
+  provider      String?
+  metadata      Json      @default("{}")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  usageDate     DateTime  @default(now()) @map("usage_date")
+  agent         Agent     @relation("TokenUsageToAgent", fields: [agentId], references: [id], onDelete: Cascade)
+  dialog        Dialog?   @relation("TokenUsageToDialog", fields: [dialogId], references: [id], onDelete: Cascade)
+  thread        Thread?   @relation("TokenUsageToThread", fields: [threadId], references: [id], onDelete: Cascade)
+  user          Profile   @relation("TokenUsageToUser", fields: [userId], references: [id], onDelete: Cascade)
+  workspace     Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, usageDate])
+  @@index([userId, usageDate])
+  @@index([agentId, usageDate])
+  @@index([workspaceId, userId, usageDate])
+  @@map("token_usage")
+}
+
+model PlanLimits {
+  id                   String   @id @default(uuid())
+  productId            String   @unique @map("product_id")
+  monthlyTokenLimit    Int?     @map("monthly_token_limit")
+  monthlyInputLimit    Int?     @map("monthly_input_limit")
+  monthlyOutputLimit   Int?     @map("monthly_output_limit")
+  dailyTokenLimit      Int?     @map("daily_token_limit")
+  dailyInputLimit      Int?     @map("daily_input_limit")
+  dailyOutputLimit     Int?     @map("daily_output_limit")
+  maxTokensPerRequest  Int?     @map("max_tokens_per_request")
+  maxUsersPerWorkspace Int?     @map("max_users_per_workspace")
+  requestsPerMinute    Int?     @map("requests_per_minute")
+  requestsPerHour      Int?     @map("requests_per_hour")
+  allowedModels        Json     @default("[]") @map("allowed_models")
+  allowedProviders     Json     @default("[]") @map("allowed_providers")
+  features             Json     @default("{}") @map("features")
+  metadata             Json     @default("{}")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+  product              Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("plan_limits")
+}
+
+model TokenUsageAggregation {
+  id                String    @id @default(uuid())
+  workspaceId       String    @map("workspace_id")
+  userId            String?   @map("user_id")
+  agentId           String?   @map("agent_id")
+  period            String
+  periodStart       DateTime  @map("period_start")
+  periodEnd         DateTime  @map("period_end")
+  totalTokens       Int       @default(0) @map("total_tokens")
+  totalInputTokens  Int       @default(0) @map("total_input_tokens")
+  totalOutputTokens Int       @default(0) @map("total_output_tokens")
+  totalCost         Float     @default(0) @map("total_cost")
+  requestCount      Int       @default(0) @map("request_count")
+  metadata          Json      @default("{}")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  agent             Agent?    @relation("TokenAggregationToAgent", fields: [agentId], references: [id], onDelete: Cascade)
+  user              Profile?  @relation("TokenAggregationToUser", fields: [userId], references: [id], onDelete: Cascade)
+  workspace         Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId, agentId, period, periodStart])
+  @@index([workspaceId, period, periodStart])
+  @@index([userId, period, periodStart])
+  @@index([agentId, period, periodStart])
+  @@map("token_usage_aggregation")
+}
+
+model UsageLimitAlert {
+  id              String      @id @default(uuid())
+  workspaceId     String      @map("workspace_id")
+  userId          String?     @map("user_id")
+  limitType       String      @map("limit_type")
+  status          LimitStatus @default(ACTIVE)
+  currentUsage    Int         @map("current_usage")
+  limitValue      Int         @map("limit_value")
+  usagePercentage Float       @map("usage_percentage")
+  periodStart     DateTime    @map("period_start")
+  periodEnd       DateTime    @map("period_end")
+  isNotified      Boolean     @default(false) @map("is_notified")
+  notifiedAt      DateTime?   @map("notified_at")
+  metadata        Json        @default("{}")
+  createdAt       DateTime    @default(now()) @map("created_at")
+  updatedAt       DateTime    @updatedAt @map("updated_at")
+  user            Profile?    @relation("UsageLimitAlertToUser", fields: [userId], references: [id], onDelete: Cascade)
+  workspace       Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, status])
+  @@index([userId, status])
+  @@map("usage_limit_alert")
+}
+
+enum LimitStatus {
+  ACTIVE
+  WARNING
+  EXCEEDED
+  SUSPENDED
+}

@@ -1,0 +1,186 @@
+model Workspace {
+  id                  String                  @id @default(uuid())
+  name                String
+  description         String?
+  slug                String                  @unique
+  is_default          Boolean                 @default(false) @map("is_default")
+  settings            Json                    @default("{}")
+  createdAt           DateTime                @default(now()) @map("created_at")
+  updatedAt           DateTime                @updatedAt @map("updated_at")
+  createdById         String?                 @map("created_by_id")
+  agents              Agent[]
+  api_keys            ApiKey[]
+  billingAccount      BillingAccount?
+  billingAlerts       BillingAlert[]
+  subscription        BillingSubscription?
+  contacts            Contact[]
+  credentials         Credential[]
+  flows               Flow[]
+  marketplaceOrders   MarketplaceOrder[]      @relation("MarketplaceOrders")
+  marketplaceProducts MarketplaceProduct[]
+  mcpConnections      McpConnection[]
+  mcpServers          McpServer[]
+  notifications       Notification[]
+  posts               Post[]
+  selectedByProfiles  Profile[]               @relation("workspace_selected_id")
+  projects            Project[]
+  prompts             Prompt[]
+  rawContacts         RawContact[]
+  serviceStatus       ServiceStatus?
+  squads              Squad[]
+  storages            Storage[]
+  tags                Tag[]
+  tasks               Task[]
+  tokenUsages         TokenUsage[]
+  tokenAggregations   TokenUsageAggregation[]
+  usageLimitAlerts    UsageLimitAlert[]
+  invites             WorkspaceInvite[]
+  members             WorkspaceMember[]
+  createdBy           Profile?                @relation("WorkspacesCreatedBy", fields: [createdById], references: [id], onDelete: Cascade)
+  events              Event[]
+
+  @@map("workspaces")
+}
+
+model Tag {
+  id          String       @id @default(uuid())
+  name        String       @unique
+  color       String?      @default("#64748b")
+  workspaceId String?      @map("workspace_id")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+  deletedAt   DateTime?    @map("deleted_at")
+  workspace   Workspace?   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  agents      Agent[]      @relation("AgentToTag")
+  contacts    Contact[]    @relation("ContactToTag")
+  rawContacts RawContact[] @relation("RawContactToTag")
+  threads     Thread[]     @relation("TagToThread")
+
+  @@map("tag")
+}
+
+model Prompt {
+  id          String    @id @default(uuid())
+  title       String
+  content     String?
+  contentJson Json?
+  category    String?
+  workspaceId String    @map("workspace_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  projectId   String    @map("project_id")
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("prompt")
+}
+
+model WorkspaceMember {
+  id          String           @id @default(uuid())
+  profileId   String           @map("profile_id")
+  workspaceId String           @map("workspace_id")
+  role        WorkspaceRole    @default(VIEWER)
+  status      PermissionStatus @default(PENDING)
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+  deletedAt   DateTime?        @map("deleted_at")
+  profile     Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  workspace   Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, workspaceId])
+  @@map("workspace_member")
+}
+
+model WorkspaceInvite {
+  id          String        @id @default(uuid())
+  email       String
+  workspaceId String        @map("workspace_id")
+  role        WorkspaceRole @default(VIEWER)
+  status      InviteStatus  @default(PENDING)
+  token       String        @unique
+  expiresAt   DateTime      @map("expires_at")
+  message     String?
+  invitedById String        @map("invited_by_id")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+  invitedBy   Profile       @relation(fields: [invitedById], references: [id], onDelete: Cascade)
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([email, workspaceId])
+  @@map("workspace_invite")
+}
+
+model Credential {
+  id          String           @id @default(uuid())
+  name        String?
+  workspaceId String?          @map("workspace_id")
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+  appId       String?
+  type        CredentialType
+  slug        String           @unique
+  settings    Json?            @default("{}")
+  status      CredentialStatus @default(PENDING)
+  agentId     String?          @map("agent_id")
+  mcpServerId String?          @map("mcp_server_id")
+  agent       Agent?           @relation(fields: [agentId], references: [id])
+  app         App?             @relation(fields: [appId], references: [id])
+  mcpServer   McpServer?       @relation(fields: [mcpServerId], references: [id])
+  workspace   Workspace?       @relation(fields: [workspaceId], references: [id])
+  tools       Json?            @default("[]") @map("tools")
+
+  @@map("credential")
+}
+
+model ApiKey {
+  id          String    @id @default(cuid())
+  key         String    @unique
+  name        String?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  entity      String?
+  permissions Json?
+  publicKey   String?
+  secretKey   String?
+  workspaceId String    @map("workspace_id")
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@map("api_keys")
+}
+
+model Webhook {
+  id         String            @id @default(cuid())
+  url        String
+  events     String[]
+  secret     String?
+  isActive   Boolean           @default(true)
+  retries    Int               @default(0)
+  maxRetries Int               @default(3)
+  lastError  String?
+  metadata   Json?
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime
+  profileId  String
+  profile    Profile           @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  deliveries WebhookDelivery[]
+
+  @@map("webhook")
+}
+
+model WebhookDelivery {
+  id        String        @id @default(cuid())
+  event     String
+  payload   Json
+  status    WebhookStatus @default(PENDING)
+  response  String?
+  attempts  Int           @default(0)
+  nextRetry DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  webhookId String
+  webhook   Webhook       @relation(fields: [webhookId], references: [id], onDelete: Cascade)
+
+  @@map("webhook_delivery")
+}

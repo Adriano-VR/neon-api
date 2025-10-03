@@ -1,0 +1,84 @@
+
+enum ThreadType {
+  CONVERSATION
+  TICKET
+  TASK
+  SHIPMENT
+  GENERIC
+  ORDER
+}
+
+model Thread {
+  id                String         @id @default(uuid())
+  title             String?        @map("title")
+  createdAt         DateTime       @default(now()) @map("created_at")
+  updatedAt         DateTime       @updatedAt @map("updated_at")
+  status            Status         @default(ACTIVE)
+  type              ThreadType     @default(CONVERSATION)
+  responsable       Json?          @map("responsable")
+  context           Json?
+  isFavorite        Boolean        @default(false) @map("is_favorite")
+  isArchived        Boolean        @default(false) @map("is_archived")
+  isDeleted         Boolean        @default(false) @map("is_deleted")
+  isMuted           Boolean        @default(false) @map("is_muted")
+  isPinned          Boolean        @default(false) @map("is_pinned")
+  projectStageId    String?        @map("project_stage_id")
+  metadata          Json?          @default("{}") @map("metadata")
+  internalId        String?        @map("internal_id")
+  redFlag           Boolean        @default(false) @map("red_flag")
+  duration          Int?           @map("duration")
+  endTime           DateTime?      @map("end_time")
+  flowId            String?        @map("flow_id")
+  startTime         DateTime?      @map("start_time")
+  taskExecutionId   String?        @map("task_execution_id")
+  bugged            Boolean        @default(false) @map("bugged")
+  buggedAt          DateTime?      @map("bugged_at")
+  buggedDescription String?        @map("bugged_description")
+  npsComment        String?        @map("nps_comment")
+  npsCreatedAt      DateTime?      @map("nps_created_at")
+  npsRating         Int?           @map("nps_rating")
+  dialogs           Dialog[]
+  flow              Flow?          @relation(fields: [flowId], references: [id], onDelete: Cascade)
+  projectStage      ProjectStage?  @relation(fields: [projectStageId], references: [id])
+  taskExecution     TaskExecution? @relation(fields: [taskExecutionId], references: [id])
+  members           ThreadMember[]
+  tokenUsages       TokenUsage[]   @relation("TokenUsageToThread")
+  agents            Agent[]        @relation("AgentToThread")
+  tags              Tag[]          @relation("TagToThread")
+
+  @@map("thread")
+}
+
+model ThreadMember {
+  id          String       @id @default(uuid())
+  entity      ThreadEntity
+  entityId    String       @map("entity_id")
+  status      Status       @default(ACTIVE)
+  metadata    Json?        @default("{}")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+  createdById String?      @map("created_by_id")
+  threadId    String       @map("thread_id")
+  createdBy   Profile?     @relation("ThreadMembersCreatedBy", fields: [createdById], references: [id])
+  thread      Thread       @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@unique([threadId, entity, entityId])
+  @@map("thread_member")
+}
+
+model Dialog {
+  id          String       @id @default(uuid())
+  threadId    String?      @map("thread_id")
+  sessionId   String?      @map("session_id")
+  sender      Json?        @map("sender")
+  destination Json?        @map("destination")
+  content     Json?        @default("{}") @map("content")
+  metadata    Json?        @default("{}")
+  timestamp   DateTime?
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+  thread      Thread?      @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  tokenUsages TokenUsage[] @relation("TokenUsageToDialog")
+
+  @@map("dialog")
+}

@@ -1,0 +1,308 @@
+model Agent {
+  id                            String                  @id @default(uuid())
+  framework                     FrameworkAgent          @default(VOLTAGENT)
+  name                          String
+  slug                          String                  @unique
+  instructions                  String
+  description                   String
+  workspaceId                   String?                 @map("workspace_id")
+  modelId                       String?                 @map("model_id")
+  projectId                     String?                 @map("project_id")
+  is_template                   Boolean                 @default(false) @map("is_template")
+  status                        Status                  @default(PENDING)
+  category                      String?
+  createdById                   String?                 @map("created_by_id")
+  widget                        Json?                   @default("{}") @map("widget")
+  demo_url                      String?                 @map("demo_url")
+  documentation                 String?
+  downloads                     Int                     @default(0)
+  featured                      Boolean                 @default(false)
+  is_published                  Boolean                 @default(false) @map("is_published")
+  marketplaceStatus             MarketplaceStatus       @default(DRAFT)
+  rating                        Float?                  @default(0)
+  thumbnail                     String?
+  total_ratings                 Int                     @default(0) @map("total_ratings")
+  views                         Int                     @default(0)
+  squadId                       String?                 @map("squad_id")
+  addContext                    Boolean                 @default(false) @map("add_context")
+  addHistoryToMessages          Boolean                 @default(false) @map("add_history_to_messages")
+  addReferences                 Boolean                 @default(false) @map("add_references")
+  addTransferInstructions       Boolean                 @default(true) @map("add_transfer_instructions")
+  agentData                     Json?                   @default("{}") @map("agent_data")
+  agentId                       String?                 @unique @map("agent_id")
+  supervisorAgentId             String?                 @map("supervisor_agent_id")
+  context                       Json?                   @default("{}")
+  mcpServers                    Json?                   @default("{}") @map("mcp_servers")
+  debugMode                     Boolean                 @default(false) @map("debug_mode")
+  delayBetweenRetries           Int                     @default(1) @map("delay_between_retries")
+  enableAgenticKnowledgeFilters Boolean                 @default(false) @map("enable_agentic_knowledge_filters")
+  eventsToSkip                  Json?                   @default("[]") @map("events_to_skip")
+  exponentialBackoff            Boolean                 @default(false) @map("exponential_backoff")
+  extraData                     Json?                   @default("{}") @map("extra_data")
+  integration                   Json?                   @default("{}")
+  introduction                  String?
+  knowledge                     Json?                   @default("{}")
+  knowledgeFilters              Json?                   @default("{}") @map("knowledge_filters")
+  memory                        Json?                   @default("{}")
+  monitoring                    Boolean                 @default(false)
+  numHistoryRuns                Int                     @default(3) @map("num_history_runs")
+  numHistorySessions            Int                     @default(2) @map("num_history_sessions")
+  parseResponse                 Boolean                 @default(true) @map("parse_response")
+  parserModel                   Json?                   @default("{}") @map("parser_model")
+  parserModelPrompt             String?                 @map("parser_model_prompt")
+  readChatHistory               Boolean                 @default(false) @map("read_chat_history")
+  readToolCallHistory           Boolean                 @default(false) @map("read_tool_call_history")
+  reasoning                     Boolean                 @default(false)
+  reasoningAgent                Json?                   @default("{}") @map("reasoning_agent")
+  reasoningMaxSteps             Int                     @default(10) @map("reasoning_max_steps")
+  reasoningMinSteps             Int                     @default(1) @map("reasoning_min_steps")
+  reasoningModel                Json?                   @default("{}") @map("reasoning_model")
+  referencesFormat              String                  @default("json") @map("references_format")
+  resolveContext                Boolean                 @default(true) @map("resolve_context")
+  respondDirectly               Boolean                 @default(false) @map("respond_directly")
+  responseModel                 Json?                   @default("{}") @map("response_model")
+  retries                       Int                     @default(3)
+  retriever                     Json?                   @default("{}")
+  role                          String?
+  saveResponseToFile            String?                 @map("save_response_to_file")
+  searchKnowledge               Boolean                 @default(true) @map("search_knowledge")
+  searchPreviousSessionsHistory Boolean                 @default(false) @map("search_previous_sessions_history")
+  showToolCalls                 Boolean                 @default(false) @map("show_tool_calls")
+  storage                       Json?                   @default("{}")
+  storeEvents                   Boolean                 @default(false) @map("store_events")
+  stream                        Boolean?
+  streamIntermediateSteps       Boolean                 @default(false) @map("stream_intermediate_steps")
+  team                          Json?                   @default("[]")
+  teamData                      Json?                   @default("{}") @map("team_data")
+  teamResponseSeparator         String                  @default("\n") @map("team_response_separator")
+  telemetry                     Boolean                 @default(true)
+  toolCallLimit                 Int?                    @map("tool_call_limit")
+  toolChoice                    Json?                   @default("{}") @map("tool_choice")
+  updateKnowledge               Boolean                 @default(false) @map("update_knowledge")
+  useJsonMode                   Boolean                 @default(false) @map("use_json_mode")
+  userData                      Json?                   @default("{}") @map("user_data")
+  userId                        String?                 @map("user_id")
+  workflow                      String?
+  vectorStoreId                 String?                 @map("vector_store_id")
+  toolsConfig                   Json?                   @default("{}") @map("tools_config")
+  enableAgnoTools               Boolean                 @default(false) @map("enable_agno_tools")
+  customTools                   Json?                   @default("[]") @map("custom_tools")
+  mcpConnections                Json?                   @default("[]") @map("mcp_connections")
+  deletedAt                     DateTime?               @map("deleted_at")
+  createdAt                     DateTime                @default(now())
+  updatedAt                     DateTime                @updatedAt
+  createdBy                     Profile?                @relation("AgentsCreatedBy", fields: [createdById], references: [id])
+  model                         Model?                  @relation("Model", fields: [modelId], references: [id])
+  project                       Project?                @relation(fields: [projectId], references: [id])
+  squad                         Squad?                  @relation("SquadToAgents", fields: [squadId], references: [id])
+  supervisor                    Agent?                  @relation("Supervisor", fields: [supervisorAgentId], references: [id])
+  subagents                     Agent[]                 @relation("Supervisor")
+  vectorStore                   Storage?                @relation(fields: [vectorStoreId], references: [id])
+  workspace                     Workspace?              @relation(fields: [workspaceId], references: [id])
+  agentCustomTools              AgentCustomTool[]
+  agentMcpConnections           AgentMcpConnection[]
+  pricing                       AgentPricing?
+  purchases                     AgentPurchase[]
+  reviews                       AgentReview[]
+  credentials                   Credential[]
+  tasks                         Task[]
+  tokenUsages                   TokenUsage[]            @relation("TokenUsageToAgent")
+  tokenAggregations             TokenUsageAggregation[] @relation("TokenAggregationToAgent")
+  tools                         Tool[]
+  tags                          Tag[]                   @relation("AgentToTag")
+  threads                       Thread[]                @relation("AgentToThread")
+  widgetContacts                WidgetContact[]
+
+  @@map("agent")
+}
+
+model Squad {
+  id                            String            @id @default(uuid())
+  framework                     FrameworkAgent    @default(VOLTAGENT)
+  name                          String
+  slug                          String?           @unique
+  instructions                  String?
+  description                   String?
+  workspaceId                   String            @map("workspace_id")
+  modelId                       String?           @map("model_id")
+  projectId                     String?           @map("project_id")
+  is_template                   Boolean           @default(false) @map("is_template")
+  status                        Status            @default(ACTIVE)
+  category                      String?
+  createdById                   String?           @map("created_by_id")
+  demo_url                      String?           @map("demo_url")
+  documentation                 String?
+  downloads                     Int               @default(0)
+  featured                      Boolean           @default(false)
+  is_published                  Boolean           @default(false) @map("is_published")
+  marketplaceStatus             MarketplaceStatus @default(DRAFT)
+  rating                        Float?            @default(0)
+  thumbnail                     String?
+  total_ratings                 Int               @default(0) @map("total_ratings")
+  views                         Int               @default(0)
+  addContext                    Boolean           @default(false) @map("add_context")
+  addHistoryToMessages          Boolean           @default(false) @map("add_history_to_messages")
+  addReferences                 Boolean           @default(false) @map("add_references")
+  addTransferInstructions       Boolean           @default(true) @map("add_transfer_instructions")
+  agentData                     Json?             @default("{}") @map("agent_data")
+  agentId                       String?           @unique @map("agent_id")
+  context                       Json?             @default("{}")
+  mcpServers                    Json?             @default("{}") @map("mcp_servers")
+  debugMode                     Boolean           @default(false) @map("debug_mode")
+  delayBetweenRetries           Int               @default(1) @map("delay_between_retries")
+  enableAgenticKnowledgeFilters Boolean           @default(false) @map("enable_agentic_knowledge_filters")
+  eventsToSkip                  Json?             @default("[]") @map("events_to_skip")
+  exponentialBackoff            Boolean           @default(false) @map("exponential_backoff")
+  extraData                     Json?             @default("{}") @map("extra_data")
+  integration                   Json?             @default("{}")
+  introduction                  String?
+  knowledge                     Json?             @default("{}")
+  knowledgeFilters              Json?             @default("{}") @map("knowledge_filters")
+  memory                        Json?             @default("{}")
+  monitoring                    Boolean           @default(false)
+  numHistoryRuns                Int               @default(3) @map("num_history_runs")
+  numHistorySessions            Int               @default(2) @map("num_history_sessions")
+  parseResponse                 Boolean           @default(true) @map("parse_response")
+  parserModel                   Json?             @default("{}") @map("parser_model")
+  parserModelPrompt             String?           @map("parser_model_prompt")
+  readChatHistory               Boolean           @default(false) @map("read_chat_history")
+  readToolCallHistory           Boolean           @default(false) @map("read_tool_call_history")
+  reasoning                     Boolean           @default(false)
+  reasoningAgent                Json?             @default("{}") @map("reasoning_agent")
+  reasoningMaxSteps             Int               @default(10) @map("reasoning_max_steps")
+  reasoningMinSteps             Int               @default(1) @map("reasoning_min_steps")
+  reasoningModelId              String?           @map("reasoning_model_id")
+  referencesFormat              String            @default("json") @map("references_format")
+  resolveContext                Boolean           @default(true) @map("resolve_context")
+  respondDirectly               Boolean           @default(false) @map("respond_directly")
+  responseModel                 Json?             @default("{}") @map("response_model")
+  retries                       Int               @default(3)
+  retriever                     Json?             @default("{}")
+  role                          String?
+  saveResponseToFile            String?           @map("save_response_to_file")
+  searchKnowledge               Boolean           @default(true) @map("search_knowledge")
+  searchPreviousSessionsHistory Boolean           @default(false) @map("search_previous_sessions_history")
+  showToolCalls                 Boolean           @default(true) @map("show_tool_calls")
+  storage                       Json?             @default("{}")
+  storeEvents                   Boolean           @default(false) @map("store_events")
+  stream                        Boolean?
+  streamIntermediateSteps       Boolean           @default(false) @map("stream_intermediate_steps")
+  team                          Json?             @default("[]")
+  teamData                      Json?             @default("{}") @map("team_data")
+  teamResponseSeparator         String            @default("\n") @map("team_response_separator")
+  telemetry                     Boolean           @default(true)
+  toolCallLimit                 Int?              @map("tool_call_limit")
+  toolChoice                    Json?             @default("{}") @map("tool_choice")
+  updateKnowledge               Boolean           @default(false) @map("update_knowledge")
+  useJsonMode                   Boolean           @default(false) @map("use_json_mode")
+  userData                      Json?             @default("{}") @map("user_data")
+  userId                        String?           @map("user_id")
+  workflow                      String?
+  workflowId                    String?           @map("workflow_id")
+  vectorStoreId                 String?           @map("vector_store_id")
+  toolsConfig                   Json?             @default("{}") @map("tools_config")
+  enableAgnoTools               Boolean           @default(false) @map("enable_agno_tools")
+  customTools                   Json?             @default("[]") @map("custom_tools")
+  mcpConnections                Json?             @default("[]") @map("mcp_connections")
+  addDatetimeToInstructions     Boolean           @default(false) @map("add_datetime_to_instructions")
+  addLocationToInstructions     Boolean           @default(false) @map("add_location_to_instructions")
+  addMemberToolsToSystemMessage Boolean           @default(true) @map("add_member_tools_to_system_message")
+  addMemoryReferences           Boolean?          @map("add_memory_references")
+  addSessionSummaryReferences   Boolean?          @map("add_session_summary_references")
+  addStateInMessages            Boolean           @default(false) @map("add_state_in_messages")
+  additionalContext             String?           @map("additional_context")
+  appId                         String?           @map("app_id")
+  enableAgenticContext          Boolean           @default(false) @map("enable_agentic_context")
+  enableAgenticMemory           Boolean           @default(false) @map("enable_agentic_memory")
+  enableSessionSummaries        Boolean           @default(false) @map("enable_session_summaries")
+  enableUserMemories            Boolean           @default(false) @map("enable_user_memories")
+  expectedOutput                String?           @map("expected_output")
+  getMemberInformationTool      Boolean           @default(false) @map("get_member_information_tool")
+  isActive                      Boolean           @default(true) @map("is_active")
+  markdown                      Boolean           @default(false)
+  metadata                      Json?             @default("{}")
+  mode                          String            @default("coordinate")
+  parentTeamId                  String?           @map("parent_team_id")
+  readTeamHistory               Boolean           @default(false) @map("read_team_history")
+  sessionId                     String?           @map("session_id")
+  sessionName                   String?           @map("session_name")
+  sessionState                  Json?             @default("{}") @map("session_state")
+  shareMemberInteractions       Boolean           @default(false) @map("share_member_interactions")
+  showMembersResponses          Boolean           @default(false) @map("show_members_responses")
+  streamMemberEvents            Boolean           @default(true) @map("stream_member_events")
+  successCriteria               String?           @map("success_criteria")
+  teamId                        String?           @unique @map("team_id")
+  teamSessionId                 String?           @map("team_session_id")
+  teamSessionState              Json?             @default("{}") @map("team_session_state")
+  deletedAt                     DateTime?         @map("deleted_at")
+  createdAt                     DateTime          @default(now()) @map("created_at")
+  updatedAt                     DateTime          @updatedAt @map("updated_at")
+  agents                        Agent[]           @relation("SquadToAgents")
+  createdBy                     Profile?          @relation("SquadsCreatedBy", fields: [createdById], references: [id])
+  model                         Model?            @relation("SquadToModel", fields: [modelId], references: [id])
+  project                       Project?          @relation(fields: [projectId], references: [id])
+  reasoningModel                Model?            @relation("SquadToReasoningModel", fields: [reasoningModelId], references: [id])
+  VectorStore                   Storage?          @relation(fields: [vectorStoreId], references: [id])
+  workspace                     Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  pricing                       SquadPricing?
+  tasks                         Task[]
+
+  @@map("squad")
+}
+
+model Tool {
+  id           String     @id @default(uuid())
+  name         String
+  slug         String     @unique
+  description  String?
+  type         ToolsType?
+  config       Json       @default("{}")
+  isActive     Boolean    @default(true) @map("is_active")
+  agentId      String?    @map("agent_id")
+  appId        String?    @map("app_id")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+  inputSchema  Json?      @map("input_schema")
+  outputSchema Json?      @map("output_schema")
+  parameters   Json?      @default("{}")
+  agent        Agent?     @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  @@map("tool")
+}
+
+model AgentMcpConnection {
+  id             String    @id @default(uuid())
+  agentId        String    @map("agent_id")
+  mcpServerId    String    @map("mcp_server_id")
+  connectionType String    @default("tools") @map("connection_type")
+  isActive       Boolean   @default(true) @map("is_active")
+  settings       Json      @default("{}")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  agent          Agent     @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  mcpServer      McpServer @relation(fields: [mcpServerId], references: [id], onDelete: Cascade)
+
+  @@unique([agentId, mcpServerId, connectionType])
+  @@map("agent_mcp_connections")
+}
+
+model AgentCustomTool {
+  id           String   @id @default(uuid())
+  agentId      String   @map("agent_id")
+  name         String
+  description  String?
+  functionName String   @map("function_name")
+  parameters   Json     @default("{}")
+  code         String
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  agent        Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  @@map("agent_custom_tools")
+}
+
+enum FrameworkAgent {
+  VOLTAGENT
+  AGNO
+}

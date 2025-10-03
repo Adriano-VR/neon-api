@@ -1,0 +1,73 @@
+model Provider {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  description String?
+  icon        String   @default("")
+  color       String
+  settings    Json     @default("{\"instances\": []}")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  models      Model[]
+
+  @@map("provider")
+}
+
+model Model {
+  id              String   @id @default(uuid())
+  name            String
+  slug            String   @unique
+  description     String?
+  version         String?
+  isActive        Boolean  @default(true) @map("is_active")
+  metadata        Json?    @default("{}")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+  internal        Boolean  @default(false)
+  status          String   @default("published")
+  providerId      String   @map("provider_id")
+  agents          Agent[]  @relation("Model")
+  provider        Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  squads          Squad[]  @relation("SquadToModel")
+  reasoningSquads Squad[]  @relation("SquadToReasoningModel")
+
+  @@map("model")
+}
+
+model App {
+  id          String       @id @default(uuid())
+  name        String
+  description String?
+  icon        String       @default("")
+  color       String
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+  settings    Json         @default("{\"instances\": []}")
+  slug        String       @unique
+  type        AppType
+  actions     Action[]
+  credentials Credential[]
+
+  @@map("app")
+}
+
+model Action {
+  id          String   @id @default(uuid())
+  name        String
+  type        String
+  category    String
+  icon        String
+  color       String
+  label       String
+  input       Json     @default("{}")
+  output      Json     @default("{}")
+  config      Json     @default("{}")
+  messageType String   @map("message_type")
+  stop        Boolean
+  appId       String   @map("app_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  app         App      @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@map("action")
+}

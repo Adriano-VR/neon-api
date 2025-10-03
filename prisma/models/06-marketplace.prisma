@@ -1,0 +1,104 @@
+model MarketplaceProduct {
+  id             String                   @id @default(uuid())
+  name           String
+  slug           String                   @unique
+  description    String?
+  type           ProductType
+  entityId       String                   @map("entity_id")
+  creatorId      String                   @map("creator_id")
+  workspaceId    String                   @map("workspace_id")
+  pricingType    PricingType              @default(ONE_TIME)
+  price          Float
+  currency       String                   @default("USD")
+  interval       BillingInterval?         @default(MONTHLY)
+  trialDays      Int                      @default(0) @map("trial_days")
+  commissionRate Float                    @default(0.10) @map("commission_rate")
+  isActive       Boolean                  @default(true) @map("is_active")
+  isPublished    Boolean                  @default(false) @map("is_published")
+  metadata       Json                     @default("{}")
+  createdAt      DateTime                 @default(now()) @map("created_at")
+  updatedAt      DateTime                 @updatedAt @map("updated_at")
+  deletedAt      DateTime?                @map("deleted_at")
+  category       String?
+  rating         Float                    @default(0.0)
+  orders         MarketplaceOrder[]
+  creator        Profile                  @relation("MarketplaceProducts", fields: [creatorId], references: [id])
+  workspace      Workspace                @relation(fields: [workspaceId], references: [id])
+  reviews        MarketplaceReview[]
+  transactions   MarketplaceTransaction[]
+
+  @@map("marketplace_products")
+}
+
+model MarketplaceOrder {
+  id                    String                   @id @default(uuid())
+  productId             String                   @map("product_id")
+  buyerId               String                   @map("buyer_id")
+  buyerWorkspaceId      String                   @map("buyer_workspace_id")
+  stripePaymentIntentId String?                  @map("stripe_payment_intent_id")
+  amount                Float
+  currency              String                   @default("USD")
+  status                OrderStatus              @default(PENDING)
+  paymentStatus         PaymentStatus            @default(PENDING)
+  metadata              Json                     @default("{}")
+  createdAt             DateTime                 @default(now()) @map("created_at")
+  updatedAt             DateTime                 @updatedAt @map("updated_at")
+  buyer                 Profile                  @relation("MarketplaceOrders", fields: [buyerId], references: [id])
+  buyerWorkspace        Workspace                @relation("MarketplaceOrders", fields: [buyerWorkspaceId], references: [id])
+  product               MarketplaceProduct       @relation(fields: [productId], references: [id])
+  transactions          MarketplaceTransaction[]
+
+  @@map("marketplace_orders")
+}
+
+model CreatorPayout {
+  id              String       @id @default(uuid())
+  creatorId       String       @map("creator_id")
+  amount          Float
+  currency        String       @default("USD")
+  status          PayoutStatus @default(PENDING)
+  stripePayoutId  String?      @map("stripe_payout_id")
+  stripeAccountId String?      @map("stripe_account_id")
+  description     String?
+  metadata        Json         @default("{}")
+  processedAt     DateTime?    @map("processed_at")
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+  creator         Profile      @relation("CreatorPayouts", fields: [creatorId], references: [id])
+
+  @@map("creator_payouts")
+}
+
+model MarketplaceTransaction {
+  id          String                     @id @default(uuid())
+  orderId     String                     @map("order_id")
+  productId   String                     @map("product_id")
+  type        MarketplaceTransactionType
+  amount      Float
+  currency    String                     @default("USD")
+  status      PaymentStatus              @default(PENDING)
+  metadata    Json                       @default("{}")
+  createdAt   DateTime                   @default(now()) @map("created_at")
+  updatedAt   DateTime                   @updatedAt @map("updated_at")
+  description String?
+  order       MarketplaceOrder           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     MarketplaceProduct         @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("marketplace_transactions")
+}
+
+model MarketplaceReview {
+  id         String             @id @default(uuid())
+  productId  String             @map("product_id")
+  reviewerId String             @map("reviewer_id")
+  rating     Float
+  comment    String?
+  metadata   Json               @default("{}")
+  createdAt  DateTime           @default(now()) @map("created_at")
+  updatedAt  DateTime           @updatedAt @map("updated_at")
+  product    MarketplaceProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+  reviewer   Profile            @relation("MarketplaceReviews", fields: [reviewerId], references: [id])
+
+  @@unique([productId, reviewerId])
+  @@map("marketplace_reviews")
+}

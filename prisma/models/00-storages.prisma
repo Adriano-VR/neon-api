@@ -1,0 +1,75 @@
+model Storage {
+  id          String       @id @default(cuid())
+  name        String
+  size        Int
+  description String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  workspaceId String
+  agents      Agent[]
+  files       File[]
+  squads      Squad[]
+  workspace   Workspace    @relation(fields: [workspaceId], references: [id])
+  vectorFiles VectorFile[]
+
+  @@map("storage")
+}
+
+model VectorFile {
+  id          String                 @id @default(cuid()) @db.VarChar(255)
+  name        String?                @db.VarChar(255)
+  meta_data   Json?
+  filters     Json?
+  content     String?
+  embedding   Unsupported("vector")?
+  usage       Json?
+  createdAt   DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime?              @updatedAt @map("updated_at") @db.Timestamptz(6)
+  contentHash String?                @map("content_hash") @db.VarChar(255)
+  url         String?
+  path        String?
+  size        Int?
+  storageId   String?
+  chunks      FileChunk[]
+  storage     Storage?               @relation(fields: [storageId], references: [id], onDelete: Cascade)
+
+  @@map("vector_file")
+}
+
+model File {
+  id        String      @id @default(cuid())
+  name      String
+  path      String?
+  url       String?
+  size      Int
+  storageId String
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  meta_data Json?
+  storage   Storage     @relation(fields: [storageId], references: [id], onDelete: Cascade)
+  chunks    FileChunk[]
+
+  @@map("file")
+}
+
+model FileChunk {
+  id           String      @id @default(cuid())
+  fileId       String?
+  vectorFileId String?
+  content      String
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  file         File?       @relation(fields: [fileId], references: [id])
+  vectorFile   VectorFile? @relation(fields: [vectorFileId], references: [id])
+
+  @@map("file_chunk")
+}
+
+model VectorEmbedding {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("vector_embedding")
+}

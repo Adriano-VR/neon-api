@@ -1,0 +1,150 @@
+### Webhook WuzAPI
+
+POST http://localhost:3002/api/wuzapi/internal-webhook
+
+Content-Type: application/json
+
+{
+    "event": "message",
+    "from": "1234567890",
+    "to": "1234567890",
+    "message": "Hello, world!"
+}
+
+### Teste AgentVolt
+
+POST http://localhost:2222/agents/dynamic-agent/text
+
+Content-Type: application/json
+
+{
+    "input": "Ola, como vai?",
+    "options": {
+        "userId": "teste",
+        "conversationId": "teste",
+        "contextLimit": 10,
+        "temperature": 0.7,
+        "maxTokens": 1000
+    }
+}
+
+### Teste Envio de audio
+
+POST http://localhost:3002/api/wuzapi/internal-webhook
+
+Content-Type: application/json
+
+{
+    "type": "Message",
+    "event": {
+        "Info": {
+            "ID": "2A47AFDA2CA7C6EB6F32",
+            "Chat": "554896839045@s.whatsapp.net",
+            "Edit": "",
+            "Type": "media",
+            "Sender": "554896839045@s.whatsapp.net",
+            "IsGroup": false,
+            "Category": "",
+            "IsFromMe": false,
+            "PushName": "Marco",
+            "ServerID": 0,
+            "MediaType": "ptt",
+            "Multicast": false,
+            "SenderAlt": "241879673241640@lid",
+            "Timestamp": "2025-09-15T15:10:20-03:00",
+            "MsgBotInfo": {
+                "EditType": "",
+                "EditTargetID": "",
+                "EditSenderTimestampMS": "0001-01-01T00:00:00Z"
+            },
+            "MsgMetaInfo": {
+                "TargetID": "",
+                "TargetChat": "",
+                "TargetSender": "",
+                "ThreadMessageID": "",
+                "DeprecatedLIDSession": null,
+                "ThreadMessageSenderJID": ""
+            },
+            "RecipientAlt": "",
+            "VerifiedName": {
+                "Details": {
+                    "issuer": "smb:wa",
+                    "serial": 70437670389492170,
+                    "verifiedName": "Marco"
+                },
+                "Certificate": {
+                    "details": "CMrT/JKC1o99EgZzbWI6d2EiBU1hcmNv",
+                    "signature": "z/phXCnlkBjpNXCY0EviXhCJNMneAJXlU4gT8K+mm8bUFooIxuaSCvH/VI9QUJAiXTKjXgpkQgy9rShI3LVpgw=="
+                }
+            },
+            "AddressingMode": "",
+            "DeviceSentMeta": null,
+            "BroadcastListOwner": ""
+        },
+        "IsEdit": false,
+        "Message": {
+            "audioMessage": {
+                "PTT": true,
+                "URL": "https://mmg.whatsapp.net/v/t62.7117-24/33439201_1127672608721110_8435366239299311067_n.enc?ccb=11-4&oh=01_Q5Aa2gHoN1z5oKZ3dOvWD55Xdcimt18XP6itVsjeuaD75yHTzg&oe=68EFB8C1&_nc_sid=5e03e0&mms3=true",
+                "seconds": 2,
+                "mediaKey": "U5KYk9wHAnUBBi30jUslxgpmfj7Kza/Nsi2psD/zB0Y=",
+                "mimetype": "audio/ogg; codecs=opus",
+                "waveform": "AAAAAAEBAQECAgICAgICAgICAgIDBQYHBwcHBwYGBgYGBgcHBwcICQoKCgkJCQkJCQoKCgoKCQkICAgICAgICQ==",
+                "directPath": "/v/t62.7117-24/33439201_1127672608721110_8435366239299311067_n.enc?ccb=11-4&oh=01_Q5Aa2gHoN1z5oKZ3dOvWD55Xdcimt18XP6itVsjeuaD75yHTzg&oe=68EFB8C1&_nc_sid=5e03e0",
+                "fileLength": 5546,
+                "fileSHA256": "Dhxr4q3g7fXzPOKsM6Jvhy2J+Q8HRCcpWUCUXZ8kRE8=",
+                "fileEncSHA256": "C3koEfiRAiGQQbb70ZPU90h3ymtpgZXh3/j82E5r3Mw=",
+                "streamingSidecar": "MoUkdU8qqrMmCw==",
+                "mediaKeyTimestamp": 1757959816
+            },
+            "messageContextInfo": {
+                "messageSecret": "NdN+dRSrnJptgxInMjtvH+5Fm90CBn/2/idp8Krzm9I=",
+                "deviceListMetadata": {
+                    "senderKeyHash": "dwH1jUJm+xFsng==",
+                    "senderTimestamp": 1757514386,
+                    "recipientKeyHash": "7/X6lmVUmK+XvQ==",
+                    "recipientTimestamp": 1756319626
+                },
+                "deviceListMetadataVersion": 2
+            }
+        },
+        "IsViewOnce": false,
+        "RawMessage": {
+            "audioMessage": {
+                "PTT": true,
+                "URL": "https://mmg.whatsapp.net/v/t62.7117-24/33439201_1127672608721110_8435366239299311067_n.enc?ccb=11-4&oh=01_Q5Aa2gHoN1z5oKZ3dOvWD55Xdcimt18XP6itVsjeuaD75yHTzg&oe=68EFB8C1&_nc_sid=5e03e0&mms3=true",
+                "seconds": 2,
+                "mediaKey": "U5KYk9wHAnUBBi30jUslxgpmfj7Kza/Nsi2psD/zB0Y=",
+                "mimetype": "audio/ogg; codecs=opus",
+                "waveform": "AAAAAAEBAQECAgICAgICAgICAgIDBQYHBwcHBwYGBgYGBgcHBwcICQoKCgkJCQkJCQoKCgoKCQkICAgICAgICQ==",
+                "directPath": "/v/t62.7117-24/33439201_1127672608721110_8435366239299311067_n.enc?ccb=11-4&oh=01_Q5Aa2gHoN1z5oKZ3dOvWD55Xdcimt18XP6itVsjeuaD75yHTzg&oe=68EFB8C1&_nc_sid=5e03e0",
+                "fileLength": 5546,
+                "fileSHA256": "Dhxr4q3g7fXzPOKsM6Jvhy2J+Q8HRCcpWUCUXZ8kRE8=",
+                "fileEncSHA256": "C3koEfiRAiGQQbb70ZPU90h3ymtpgZXh3/j82E5r3Mw=",
+                "streamingSidecar": "MoUkdU8qqrMmCw==",
+                "mediaKeyTimestamp": 1757959816
+            },
+            "messageContextInfo": {
+                "messageSecret": "NdN+dRSrnJptgxInMjtvH+5Fm90CBn/2/idp8Krzm9I=",
+                "deviceListMetadata": {
+                    "senderKeyHash": "dwH1jUJm+xFsng==",
+                    "senderTimestamp": 1757514386,
+                    "recipientKeyHash": "7/X6lmVUmK+XvQ==",
+                    "recipientTimestamp": 1756319626
+                },
+                "deviceListMetadataVersion": 2
+            }
+        },
+        "RetryCount": 0,
+        "IsBotInvoke": false,
+        "IsEphemeral": false,
+        "IsViewOnceV2": false,
+        "SourceWebMsg": null,
+        "NewsletterMeta": null,
+        "IsLottieSticker": false,
+        "UnavailableRequestID": "",
+        "IsDocumentWithCaption": false,
+        "IsViewOnceV2Extension": false
+    },
+    "token": "AHlZRW"
+}

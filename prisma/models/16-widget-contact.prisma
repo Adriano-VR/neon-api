@@ -1,0 +1,53 @@
+model WidgetContact {
+  id          String    @id @default(uuid())
+  agentId     String    @map("agent_id")
+  userId      String    @map("user_id") // ID único gerado pelo widget
+  ipAddress   String?   @map("ip_address")
+  userAgent   String?   @map("user_agent")
+  country     String?
+  city        String?
+  region      String?
+  timezone    String?
+  language    String?
+  referrer    String?
+  firstVisit  DateTime  @default(now()) @map("first_visit")
+  lastVisit   DateTime  @default(now()) @map("last_visit")
+  visitCount  Int       @default(1) @map("visit_count")
+  isActive    Boolean   @default(true) @map("is_active")
+  metadata    Json      @default("{}")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  
+  // Relacionamentos
+  agent       Agent     @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  messages    WidgetMessage[]
+  
+  @@unique([agentId, userId])
+  @@index([agentId])
+  @@index([ipAddress])
+  @@index([firstVisit])
+  @@map("widget_contacts")
+}
+
+model WidgetMessage {
+  id              String        @id @default(uuid())
+  widgetContactId String        @map("widget_contact_id")
+  message         String
+  role            MessageRole
+  timestamp       DateTime      @default(now())
+  metadata        Json          @default("{}")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  
+  // Relacionamentos
+  widgetContact   WidgetContact @relation(fields: [widgetContactId], references: [id], onDelete: Cascade)
+  
+  @@index([widgetContactId])
+  @@index([timestamp])
+  @@map("widget_messages")
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}

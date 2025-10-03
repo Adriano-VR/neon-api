@@ -1,0 +1,61 @@
+model Flow {
+  id                      String    @id @default(uuid())
+  name                    String
+  description             String?
+  status                  Status    @default(PENDING)
+  workspaceId             String    @map("workspace_id")
+  createdAt               DateTime  @default(now()) @map("created_at")
+  updatedAt               DateTime  @updatedAt @map("updated_at")
+  deletedAt               DateTime? @map("deleted_at")
+  definition              Json?     @default("{}")
+  debugMode               Boolean   @default(false) @map("debug_mode")
+  eventsToSkip            Json?     @default("[]") @map("events_to_skip")
+  storeEvents             Boolean   @default(false) @map("store_events")
+  stream                  Boolean?  @default(false)
+  streamIntermediateSteps Boolean   @default(false) @map("stream_intermediate_steps")
+  edges                   Edge[]
+  workspace               Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  nodes                   Node[]
+  threads                 Thread[]
+
+  @@map("flow")
+}
+
+model Node {
+  id        String   @id @default(uuid())
+  type      String
+  data      Json
+  flowId    String   @map("flow_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  edgesFrom Edge[]   @relation("FromNode")
+  edgesTo   Edge[]   @relation("ToNode")
+  flow      Flow     @relation(fields: [flowId], references: [id], onDelete: Cascade)
+
+  @@map("node")
+}
+
+model Edge {
+  id                  String   @id @default(uuid())
+  sourceId            String   @map("source_id")
+  targetId            String   @map("target_id")
+  flowId              String   @map("flow_id")
+  sourceHandle        String?  @map("source_handle")
+  targetHandle        String?  @map("target_handle")
+  type                String   @default("smoothstep")
+  animated            Boolean  @default(true)
+  style               Json     @default("{\"stroke\": \"#64748b\", \"strokeWidth\": 2}")
+  markerEnd           Json     @default("{\"type\": \"arrowclosed\", \"color\": \"#64748b\", \"width\": 20, \"height\": 20}") @map("marker_end")
+  label               String?  @default("×")
+  labelStyle          Json     @default("{\"fill\": \"#ef4444\", \"cursor\": \"pointer\", \"opacity\": 0, \"fontSize\": 20, \"fontWeight\": 700}") @map("label_style")
+  labelBgStyle        Json     @default("{\"fill\": \"#e5e7eb\", \"opacity\": 0, \"fillOpacity\": 0.8}") @map("label_bg_style")
+  labelBgPadding      Json     @default("[4, 4]") @map("label_bg_padding")
+  labelBgBorderRadius Int      @default(4) @map("label_bg_border_radius")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+  flow                Flow     @relation(fields: [flowId], references: [id], onDelete: Cascade)
+  source              Node     @relation("FromNode", fields: [sourceId], references: [id], onDelete: Cascade)
+  target              Node     @relation("ToNode", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@map("edge")
+}

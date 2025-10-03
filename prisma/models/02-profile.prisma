@@ -1,0 +1,47 @@
+model Profile {
+  id                   String                  @id @unique
+  role                 Role                    @default(VIEWER)
+  name                 String
+  profilePicture       String?                 @map("profile_picture")
+  completedOnboarding  Boolean                 @default(false) @map("completed_onboarding")
+  displayName          String?                 @map("display_name")
+  email                String                  @unique
+  gender               String?                 @map("gender")
+  birthDate            DateTime?               @map("birth_date")
+  cpf                  String?                 @unique
+  whatsapp             String?
+  bio                  String?                 @map("bio")
+  rating               Float                   @default(0.0)
+  emailConfirmed       Boolean                 @default(false) @map("email_confirmed")
+  settings             Json?
+  createdAt            DateTime                @default(now()) @map("created_at")
+  updatedAt            DateTime                @updatedAt @map("updated_at")
+  deletedAt            DateTime?               @map("deleted_at")
+  username             String                  @unique
+  workspaceSelectedId  String?                 @map("workspace_selected_id")
+  agentsCreated        Agent[]                 @relation("AgentsCreatedBy")
+  agentPurchases       AgentPurchase[]         @relation("AgentPurchases")
+  agentReviews         AgentReview[]           @relation("AgentReviews")
+  creatorPayouts       CreatorPayout[]         @relation("CreatorPayouts")
+  marketplaceOrders    MarketplaceOrder[]      @relation("MarketplaceOrders")
+  marketplaceProducts  MarketplaceProduct[]    @relation("MarketplaceProducts")
+  marketplaceReviews   MarketplaceReview[]     @relation("MarketplaceReviews")
+  mcpServersCreated    McpServer[]             @relation("McpServersCreatedBy")
+  notifications        Notification[]
+  organizationsCreated Organization[]          @relation("OrganizationsCreatedBy")
+  workspaceSelected    Workspace?              @relation("workspace_selected_id", fields: [workspaceSelectedId], references: [id], onDelete: Cascade)
+  projectsCreated      Project[]               @relation("ProjectsCreatedBy")
+  projectMembers       ProjectMember[]
+  squadsCreated        Squad[]                 @relation("SquadsCreatedBy")
+  threadMembersCreated ThreadMember[]          @relation("ThreadMembersCreatedBy")
+  tokenUsages          TokenUsage[]            @relation("TokenUsageToUser")
+  tokenAggregations    TokenUsageAggregation[] @relation("TokenAggregationToUser")
+  usageLimitAlerts     UsageLimitAlert[]       @relation("UsageLimitAlertToUser")
+  webhook              Webhook[]
+  workspaceInvites     WorkspaceInvite[]
+  workspaceMemberships WorkspaceMember[]
+  workspacesCreated    Workspace[]             @relation("WorkspacesCreatedBy")
+
+  @@index([role, email, id])
+  @@map("profile")
+}

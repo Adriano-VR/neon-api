@@ -1,0 +1,97 @@
+import { z } from 'zod';
+export declare const CreateCredentialSchema: z.ZodObject<{
+    appId: z.ZodOptional<z.ZodString>;
+    mcpServerId: z.ZodOptional<z.ZodString>;
+    slug: z.ZodString;
+    type: z.ZodDefault<z.ZodEnum<["DEFAULT", "MCP", "APP"]>>;
+    name: z.ZodOptional<z.ZodString>;
+    credencias: z.ZodOptional<z.ZodAny>;
+    provider: z.ZodOptional<z.ZodString>;
+    workspaceId: z.ZodOptional<z.ZodString>;
+    data: z.ZodOptional<z.ZodAny>;
+    status: z.ZodOptional<z.ZodDefault<z.ZodEnum<["PENDING", "ACTIVE", "INACTIVE", "ERROR", "CONNECTING"]>>>;
+    mcpServers: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+    selectedTools: z.ZodOptional<z.ZodArray<z.ZodAny, "many">>;
+    agentId: z.ZodOptional<z.ZodString>;
+    settings: z.ZodOptional<z.ZodAny>;
+}, "strip", z.ZodTypeAny, {
+    type: "DEFAULT" | "MCP" | "APP";
+    slug: string;
+    name?: string | undefined;
+    workspaceId?: string | undefined;
+    status?: "ACTIVE" | "PENDING" | "INACTIVE" | "ERROR" | "CONNECTING" | undefined;
+    settings?: any;
+    mcpServers?: string[] | undefined;
+    data?: any;
+    agentId?: string | undefined;
+    provider?: string | undefined;
+    appId?: string | undefined;
+    mcpServerId?: string | undefined;
+    credencias?: any;
+    selectedTools?: any[] | undefined;
+}, {
+    slug: string;
+    name?: string | undefined;
+    workspaceId?: string | undefined;
+    type?: "DEFAULT" | "MCP" | "APP" | undefined;
+    status?: "ACTIVE" | "PENDING" | "INACTIVE" | "ERROR" | "CONNECTING" | undefined;
+    settings?: any;
+    mcpServers?: string[] | undefined;
+    data?: any;
+    agentId?: string | undefined;
+    provider?: string | undefined;
+    appId?: string | undefined;
+    mcpServerId?: string | undefined;
+    credencias?: any;
+    selectedTools?: any[] | undefined;
+}>;
+declare const CreateCredentialDto_base: import("nestjs-zod").ZodDto<{
+    type: "DEFAULT" | "MCP" | "APP";
+    slug: string;
+    name?: string | undefined;
+    workspaceId?: string | undefined;
+    status?: "ACTIVE" | "PENDING" | "INACTIVE" | "ERROR" | "CONNECTING" | undefined;
+    settings?: any;
+    mcpServers?: string[] | undefined;
+    data?: any;
+    agentId?: string | undefined;
+    provider?: string | undefined;
+    appId?: string | undefined;
+    mcpServerId?: string | undefined;
+    credencias?: any;
+    selectedTools?: any[] | undefined;
+}, z.ZodObjectDef<{
+    appId: z.ZodOptional<z.ZodString>;
+    mcpServerId: z.ZodOptional<z.ZodString>;
+    slug: z.ZodString;
+    type: z.ZodDefault<z.ZodEnum<["DEFAULT", "MCP", "APP"]>>;
+    name: z.ZodOptional<z.ZodString>;
+    credencias: z.ZodOptional<z.ZodAny>;
+    provider: z.ZodOptional<z.ZodString>;
+    workspaceId: z.ZodOptional<z.ZodString>;
+    data: z.ZodOptional<z.ZodAny>;
+    status: z.ZodOptional<z.ZodDefault<z.ZodEnum<["PENDING", "ACTIVE", "INACTIVE", "ERROR", "CONNECTING"]>>>;
+    mcpServers: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+    selectedTools: z.ZodOptional<z.ZodArray<z.ZodAny, "many">>;
+    agentId: z.ZodOptional<z.ZodString>;
+    settings: z.ZodOptional<z.ZodAny>;
+}, "strip", z.ZodTypeAny>, {
+    slug: string;
+    name?: string | undefined;
+    workspaceId?: string | undefined;
+    type?: "DEFAULT" | "MCP" | "APP" | undefined;
+    status?: "ACTIVE" | "PENDING" | "INACTIVE" | "ERROR" | "CONNECTING" | undefined;
+    settings?: any;
+    mcpServers?: string[] | undefined;
+    data?: any;
+    agentId?: string | undefined;
+    provider?: string | undefined;
+    appId?: string | undefined;
+    mcpServerId?: string | undefined;
+    credencias?: any;
+    selectedTools?: any[] | undefined;
+}>;
+export declare class CreateCredentialDto extends CreateCredentialDto_base {
+}
+export type CreateCredentialType = z.infer<typeof CreateCredentialSchema>;
+export {};

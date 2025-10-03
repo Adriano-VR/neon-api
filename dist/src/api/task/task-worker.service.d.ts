@@ -1,0 +1,60 @@
+import { OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { PrismaService } from '../../prisma/prisma.service';
+import { AgentVoltService } from '../../services/agent-volt.service';
+import { GoogleCloudSchedulerService } from '../../services/google-cloud-scheduler.service';
+import { ChatStreamingService } from '../chat/chat-streaming.service';
+import { TaskService } from './task.service';
+export declare class TaskWorkerService implements OnModuleInit, OnModuleDestroy {
+    private readonly taskService;
+    private readonly configService;
+    private readonly prisma;
+    private readonly agentVoltService;
+    private readonly chatStreamingService;
+    private readonly googleCloudSchedulerService;
+    private readonly logger;
+    private readonly workerId;
+    private config;
+    private interval;
+    private isRunning;
+    private currentExecutions;
+    constructor(taskService: TaskService, configService: ConfigService, prisma: PrismaService, agentVoltService: AgentVoltService, chatStreamingService: ChatStreamingService, googleCloudSchedulerService: GoogleCloudSchedulerService);
+    onModuleInit(): Promise<void>;
+    onModuleDestroy(): Promise<void>;
+    private startWorker;
+    private stopWorker;
+    private processQueue;
+    private processExecution;
+    private executeTask;
+    private executeAgentTask;
+    private executeSquadTask;
+    private executeGenericTask;
+    enableWorker(): Promise<void>;
+    disableWorker(): Promise<void>;
+    getWorkerStatus(): Promise<{
+        enabled: boolean;
+        isRunning: boolean;
+        currentExecutions: number;
+        maxConcurrent: number;
+        workerId: string;
+        interval: number;
+        timeout: number;
+    }>;
+    getCurrentExecutions(): Promise<string[]>;
+    executeTaskExecution(execution: any): Promise<{
+        type: string;
+        threadType: any;
+        threadIds: string[];
+        message: string;
+        executionTime: number;
+    }>;
+    runWorker(): Promise<{
+        processedExecutions: number;
+        failedExecutions: number;
+        message: string;
+    }>;
+    private executeAgentByFramework;
+    private executeWithAgno;
+    private executeWithAgentVolt;
+    private createTaskDialogs;
+}

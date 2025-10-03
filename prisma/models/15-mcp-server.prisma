@@ -1,0 +1,120 @@
+model McpServer {
+  id               String               @id @default(uuid())
+  name             String
+  logoUrl          String?              @map("logo_url")
+  description      String?
+  url              String?
+  port             Int?
+  protocol         String               @default("http")
+  version          String?
+  status           McpServerStatus      @default(INACTIVE)
+  visibility       Visibility           @default(PRIVATE) @map("visibility")
+  inMarketplace    Boolean              @default(false) @map("in_marketplace")
+  settings         Json                 @default("{}")
+  metadata         Json?                @default("{}")
+  createdAt        DateTime             @default(now()) @map("created_at")
+  updatedAt        DateTime             @updatedAt @map("updated_at")
+  deletedAt        DateTime?            @map("deleted_at")
+  workspaceId      String               @map("workspace_id")
+  projectId        String?              @map("project_id")
+  createdById      String               @map("created_by_id")
+  tools            Json?                @default("{}")
+  agentConnections AgentMcpConnection[]
+  credentials      Credential[]
+  connections      McpConnection[]
+  resources        McpResource[]
+  logs             McpServerLog[]
+  createdBy        Profile              @relation("McpServersCreatedBy", fields: [createdById], references: [id], onDelete: Cascade)
+  project          Project?             @relation(fields: [projectId], references: [id])
+  workspace        Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, status])
+  @@index([createdById])
+  @@map("mcp_servers")
+}
+
+model McpResource {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  type        String
+  uri         String
+  mimeType    String?   @map("mime_type")
+  size        Int?
+  metadata    Json?     @default("{}")
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  serverId    String    @map("server_id")
+  server      McpServer @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  @@index([serverId, type])
+  @@map("mcp_resources")
+}
+
+model McpConnection {
+  id               String              @id @default(uuid())
+  name             String
+  description      String?
+  connectionType   McpConnectionType   @map("connection_type")
+  status           McpConnectionStatus @default(PENDING)
+  settings         Json                @default("{}")
+  lastConnected    DateTime?           @map("last_connected")
+  lastDisconnected DateTime?           @map("last_disconnected")
+  createdAt        DateTime            @default(now()) @map("created_at")
+  updatedAt        DateTime            @updatedAt @map("updated_at")
+  serverId         String              @map("server_id")
+  workspaceId      String              @map("workspace_id")
+  server           McpServer           @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  workspace        Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([serverId, status])
+  @@index([workspaceId])
+  @@map("mcp_connections")
+}
+
+model McpServerLog {
+  id        String      @id @default(uuid())
+  level     McpLogLevel
+  message   String
+  details   Json?       @default("{}")
+  timestamp DateTime    @default(now())
+  serverId  String      @map("server_id")
+  server    McpServer   @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  @@index([serverId, timestamp])
+  @@index([level, timestamp])
+  @@map("mcp_server_logs")
+}
+
+enum McpServerStatus {
+  ACTIVE
+  INACTIVE
+  CONNECTING
+  ERROR
+  MAINTENANCE
+}
+
+enum McpConnectionType {
+  WEBSOCKET
+  HTTP
+  GRPC
+  TCP
+  UDP
+}
+
+enum McpConnectionStatus {
+  PENDING
+  CONNECTED
+  DISCONNECTED
+  ERROR
+  RECONNECTING
+}
+
+enum McpLogLevel {
+  DEBUG
+  INFO
+  WARNING
+  ERROR
+  CRITICAL
+}
